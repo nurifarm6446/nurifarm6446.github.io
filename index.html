@@ -458,10 +458,17 @@ svg{overflow:visible}
 .story-art{position:absolute;right:-14px;top:-10px;width:150px;height:150px;color:var(--slate);opacity:.5;pointer-events:none}
 .story-card h3{position:relative;font-family:var(--font-display);font-weight:600;font-size:1.28rem;letter-spacing:-.012em;color:var(--ink);margin-bottom:8px}
 .story-dl{position:relative;margin-top:10px}
-.story-dl > div{display:flex;gap:14px;padding:13px 0;border-top:1px solid var(--line);align-items:baseline}
-.story-dl dt{flex:none;width:4.2em;font-size:.82rem;font-weight:600;color:var(--muted);letter-spacing:.02em}
-.story-dl dd{flex:1;min-width:0;font-size:.95rem;font-weight:600;color:var(--ink);line-height:1.55}
-.story-dl dd small{display:block;margin-top:2px;font-size:.8rem;font-weight:400;color:var(--muted)}
+.story-dl > div{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:baseline}
+.story-dl dt{flex:none;width:5.4em;font-size:.8rem;font-weight:600;color:var(--muted);letter-spacing:0;white-space:nowrap}
+.story-dl dd{flex:1;min-width:0;font-size:.92rem;font-weight:600;color:var(--ink);line-height:1.5;word-break:keep-all}
+.story-dl dd small{display:block;margin-top:2px;font-size:.77rem;font-weight:400;color:var(--muted);line-height:1.45}
+.story-dl dd .one-line{white-space:nowrap}
+@media(max-width:440px){
+  .story-dl > div{gap:10px}
+  .story-dl dt{width:4.8em;font-size:.76rem}
+  .story-dl dd{font-size:.85rem}
+  .story-dl dd small{font-size:.73rem}
+}
 .story-dl dd a{text-decoration:none;border-bottom:1px solid var(--sage)}
 .story-dl dd a:hover{border-bottom-color:var(--ink)}
 .renewal{
@@ -1368,12 +1375,12 @@ body.lightbox-open{overflow:hidden}
           <svg class="story-art" viewBox="0 0 200 200" aria-hidden="true"><use href="#art-hydrangea"/></svg>
           <h3>한눈에 보는 누리엔</h3>
           <dl class="story-dl">
-            <div><dt>상호</dt><dd><span class="brand-nuri">누리엔</span>팜<small>정식 상호 ‘누리엔’ (팜 = 농장) · 구 누리봄이야기 농촌교육농장</small></dd></div>
+            <div><dt>상호</dt><dd><span class="brand-nuri">누리엔</span>팜<small class="one-line">구 누리봄이야기 농촌교육농장</small></dd></div>
             <div><dt>공동 대표</dt><dd>강봉순 · 문소연<small>모녀 공동 운영</small></dd></div>
-            <div><dt>주소</dt><dd>경남 진주시 대평면 호반로 453-31<small>내촌리 838-6 · 우편번호 52643</small></dd></div>
+            <div><dt>주소</dt><dd><span class="one-line">경남 진주시 대평면 호반로 453-31</span><small>내촌리 838-6 · 우편번호 52643</small></dd></div>
             <div><dt>운영 · 테마</dt><dd>교육·치유농장<small>블루베리와 수국 힐링정원</small></dd></div>
             <div><dt>단체 · 주차</dt><dd>100인 체험 · 100인 숙박<small>펜션 운영 · 관광버스 5대 이상 · 무료 주차</small></dd></div>
-            <div><dt>체험·출강·이외 체험</dt><dd><a href="tel:01073756446">010-7375-6446</a></dd></div>
+            <div><dt>체험 · 출강</dt><dd><a href="tel:01073756446">010-7375-6446</a><small>이외 체험 문의 가능</small></dd></div>
             <div><dt>숙박 문의</dt><dd><a href="tel:01033086446">010-3308-6446</a></dd></div>
           </dl>
         </aside>
