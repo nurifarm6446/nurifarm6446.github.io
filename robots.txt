@@ -1,0 +1,6 @@
+# 누리엔팜 공식 홈페이지 robots.txt
+# 네이버 검색로봇(Yeti), 구글 검색로봇(Googlebot)을 포함한 모든 크롤러 허용
+User-agent: *
+Allow: /
+
+Sitemap: https://nurifarm6446.github.io/sitemap.xml
