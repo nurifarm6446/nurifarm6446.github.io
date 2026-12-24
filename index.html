@@ -478,7 +478,7 @@ svg{overflow:visible}
 .renewal-name{display:flex;flex-direction:column;gap:4px;line-height:1.25}
 .renewal-name span{font-size:.78rem;font-weight:500;color:var(--on-dark-soft)}
 .renewal-name strong{font-family:var(--font-display);font-weight:600;font-size:clamp(1.16rem,1rem + 1.1vw,1.56rem);letter-spacing:-.01em;color:var(--on-dark)}
-.renewal-name--new strong{color:var(--gold-soft)}
+.renewal-name--new strong{color:#FBF8F2;font-size:clamp(1.16rem,1rem + 1.1vw,1.56rem)}
 .renewal-arrow{width:26px;height:26px;color:var(--gold);flex:none;transform:rotate(90deg)}
 .renewal p{position:relative;max-width:72ch;font-size:.93rem;line-height:1.85;color:var(--on-dark-soft)}
 
@@ -514,15 +514,14 @@ svg{overflow:visible}
 .art-strawberry{--art-bg:#F5E5DE;--art-ink:#A4523B}
 .art-bibimbap{--art-bg:#E9EAD9;--art-ink:#5A7050}
 .art-nabe{--art-bg:#E9E7DE;--art-ink:#61684F}
+.prog-meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px}
 .prog-tag{
-  position:absolute;left:14px;top:14px;display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;
-  background:rgba(246,242,234,.94);color:var(--ink);font-size:.78rem;font-weight:700;letter-spacing:.01em;line-height:1;
-  box-shadow:0 6px 16px -12px rgba(20,38,29,.5);
+  display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;
+  background:var(--paper-2);color:var(--forest);font-size:.74rem;font-weight:700;letter-spacing:.01em;line-height:1;
 }
 .prog-badge{
-  position:absolute;right:14px;top:14px;display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;
-  background:var(--terra-deep);color:#FFFDF8;font-size:.78rem;font-weight:700;line-height:1;
-  box-shadow:0 8px 18px -12px rgba(132,65,42,.8);
+  display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;
+  background:var(--terra-deep);color:#FFFDF8;font-size:.74rem;font-weight:700;line-height:1;
 }
 /* 사진 준비 중 프로그램 카드 (허브페스토 · 꽃차솔트) */
 .prog-media.prog-placeholder{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;aspect-ratio:4/3;padding:26px;overflow:hidden;background:radial-gradient(120% 120% at 15% 10%,#2E5240 0%,#1C3327 62%,#14261D 100%)}
@@ -852,12 +851,12 @@ input[type="range"]#estRange:focus-visible{outline:2px solid var(--on-dark-blue)
 .hero-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:24px;max-width:430px}
 .hero-strip figure{position:relative;border-radius:14px;overflow:hidden;border:1px solid rgba(246,242,234,.32);background:rgba(14,28,21,.4);box-shadow:0 18px 30px -22px rgba(0,0,0,.75)}
 .hero-strip img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
-.hero-strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:16px 5px 5px;background:linear-gradient(180deg,transparent,rgba(10,22,16,.88));font-size:.68rem;font-weight:700;line-height:1.25;color:#FBF8F2;text-align:center;letter-spacing:-.01em}
+.hero-strip figcaption{padding:6px 4px;background:rgba(14,28,21,.92);font-size:.68rem;font-weight:700;line-height:1.25;color:#FBF8F2;text-align:center;letter-spacing:-.01em}
 @media(max-width:640px){
   .hero-sub br{display:none}
   .hero-emblem{width:58px;height:58px;border-radius:17px;padding:5px}
   .hero-strip{gap:6px;max-width:none}
-  .hero-strip figcaption{font-size:.6rem;padding:13px 3px 4px}
+  .hero-strip figcaption{font-size:.6rem;padding:5px 2px}
 }
 
 /* ---------- CEO introduction ---------- */
@@ -887,7 +886,7 @@ input[type="range"]#estRange:focus-visible{outline:2px solid var(--on-dark-blue)
 .room-card{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:var(--shadow-card)}
 .room-media{position:relative;background:var(--paper-2)}
 .room-media > img{width:100%;height:auto;aspect-ratio:640/412;object-fit:cover;display:block}
-.room-tag{position:absolute;left:14px;top:14px;display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;background:rgba(246,242,234,.95);font-size:.78rem;font-weight:700;color:var(--ink);line-height:1}
+.room-tag{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;background:var(--paper-2);font-size:.76rem;font-weight:700;color:var(--forest);line-height:1;margin-bottom:8px;width:fit-content}
 .room-placeholder{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;aspect-ratio:640/412;padding:26px;overflow:hidden;background:radial-gradient(120% 120% at 15% 10%,#2E5240 0%,#1C3327 55%,#14261D 100%);color:var(--on-dark)}
 .room-placeholder::before{content:"";position:absolute;inset:-18%;background-image:url('assets/logo_noori_farm.png');background-repeat:no-repeat;background-position:center;background-size:54%;opacity:.15;pointer-events:none}
 .room-placeholder .rp-logo{position:relative;width:58px;height:58px;border-radius:18px;background:#FFFDF8;padding:7px;object-fit:contain;box-shadow:0 16px 30px -16px rgba(0,0,0,.7)}
@@ -1011,18 +1010,17 @@ input[type="range"]#estRange:focus-visible{outline:2px solid var(--on-dark-blue)
 .album-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px;margin:0;list-style:none}
 .album-grid li{display:flex;min-width:0}
 .gallery-item{
-  position:relative;display:block;width:100%;padding:0;border:0;border-radius:16px;overflow:hidden;
-  aspect-ratio:4/3;background:var(--paper-2);cursor:zoom-in;font-family:inherit;
+  position:relative;display:flex;flex-direction:column;width:100%;padding:0;border:1px solid var(--line);
+  border-radius:16px;overflow:hidden;background:#FFFDF8;cursor:zoom-in;font-family:inherit;
   box-shadow:0 16px 30px -26px rgba(28,51,39,.55);-webkit-tap-highlight-color:transparent;
   transition:transform .22s ease,box-shadow .25s ease;
 }
 .gallery-item:hover{box-shadow:0 22px 38px -24px rgba(28,51,39,.6)}
 .gallery-item:active{transform:scale(.99)}
-.gallery-item img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.gallery-item::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,38,29,0) 44%,rgba(16,30,23,.74) 100%);pointer-events:none}
-.gallery-item:hover img,.gallery-item:focus-visible img{transform:scale(1.06)}
-.gallery-cap{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:10px 12px 11px;min-height:40px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;font-family:var(--font-display);font-weight:600;font-size:.97rem;line-height:1.3;letter-spacing:-.01em;color:#FBF8F2;text-align:left;text-shadow:0 1px 10px rgba(10,20,15,.6)}
-.gallery-cap small{display:block;margin-top:2px;font-family:var(--font-body);font-weight:500;font-size:.72rem;opacity:.9;text-shadow:0 1px 8px rgba(10,20,15,.6)}
+.gallery-item img{width:100%;aspect-ratio:4/3;height:auto;flex:none;object-fit:cover;object-position:50% 50%;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.gallery-item:hover img,.gallery-item:focus-visible img{transform:scale(1.04)}
+.gallery-cap{padding:10px 12px 11px;min-height:50px;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:#FFFDF8;font-family:var(--font-display);font-weight:600;font-size:.93rem;line-height:1.35;letter-spacing:-.01em;color:var(--ink);text-align:left;width:100%}
+.gallery-cap small{display:block;margin-top:2px;font-family:var(--font-body);font-weight:500;font-size:.73rem;color:var(--muted)}
 .gallery-zoom{position:absolute;right:10px;top:10px;z-index:1;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(246,242,234,.94);color:var(--forest);opacity:0;transform:scale(.86);transition:opacity .22s ease,transform .22s ease}
 .gallery-zoom .ico{width:16px;height:16px}
 .gallery-item:hover .gallery-zoom,.gallery-item:focus-visible .gallery-zoom{opacity:1;transform:none}
@@ -1149,9 +1147,10 @@ body.lightbox-open{overflow:hidden}
 
 /* ---------- Brand wordmark: 동일 크기 · '누리엔' 포인트 컬러 ---------- */
 .brand-en,.brand-farm{font-size:1em;font-weight:inherit;vertical-align:baseline;margin:0;opacity:1;}
-.brand-nuri{color:#2c7a4b;}
+.brand-nuri{color:#179976;font-size:1em;}
 .site-header:not(.scrolled) .brand-nuri,
-.footer-brand .brand-nuri{color:#f0cd70;}
+.footer-brand .brand-nuri,
+.renewal-name--new .brand-nuri{color:#72e3be;font-size:1em;}
 
 
 
@@ -1369,7 +1368,7 @@ body.lightbox-open{overflow:hidden}
           <svg class="story-art" viewBox="0 0 200 200" aria-hidden="true"><use href="#art-hydrangea"/></svg>
           <h3>한눈에 보는 누리엔</h3>
           <dl class="story-dl">
-            <div><dt>상호</dt><dd>누리엔팜<small>구 누리봄이야기 농촌교육농장</small></dd></div>
+            <div><dt>상호</dt><dd><span class="brand-nuri">누리엔</span>팜<small>정식 상호 ‘누리엔’ (팜 = 농장) · 구 누리봄이야기 농촌교육농장</small></dd></div>
             <div><dt>공동 대표</dt><dd>강봉순 · 문소연<small>모녀 공동 운영</small></dd></div>
             <div><dt>주소</dt><dd>경남 진주시 대평면 호반로 453-31<small>내촌리 838-6 · 우편번호 52643</small></dd></div>
             <div><dt>운영 · 테마</dt><dd>교육·치유농장<small>블루베리와 수국 힐링정원</small></dd></div>
@@ -1389,11 +1388,11 @@ body.lightbox-open{overflow:hidden}
           </div>
           <svg class="renewal-arrow" aria-hidden="true"><use href="#ic-arrow-right"/></svg>
           <div class="renewal-name renewal-name--new">
-            <span>새 상호</span>
+            <span>정식 상호 (팜 = 농장)</span>
             <strong><span class="brand-nuri">누리엔</span>팜</strong>
           </div>
         </div>
-        <p>2026년, ‘누리엔팜’으로 새롭게 인사드립니다. 지도·검색에서는 기존 이름 ‘누리봄이야기 농촌교육농장’으로도 찾을 수 있습니다.</p>
+        <p>2026년, 정식 상호 <strong><span style="color:#72e3be">누리엔</span></strong>으로 새롭게 인사드립니다. ‘누리엔팜’의 <strong>‘팜’은 농장</strong>을 뜻합니다. 지도·검색에서는 기존 이름 ‘누리봄이야기 농촌교육농장’으로도 찾을 수 있습니다.</p>
       </div>
     </div>
   </section>
@@ -1422,10 +1421,9 @@ body.lightbox-open{overflow:hidden}
         <article class="prog-card prog-card--option reveal" data-cat="healing">
           <div class="prog-media">
             <img src="assets/singbowl_meditation.jpg" alt="싱잉볼 명상 — 나무 테이블 위 여러 크기의 싱잉볼과 채로 소리를 내는 모습" width="1200" height="800" loading="lazy">
-            <span class="prog-tag">치유농업</span>
-            <span class="prog-badge">옵션 · 1인 5,000원</span>
           </div>
           <div class="prog-body">
+            <div class="prog-meta-row"><span class="prog-tag">치유농업</span><span class="prog-badge">옵션 · 1인 5,000원</span></div>
             <h3 class="prog-title">사운드테라피 · 싱잉볼 명상</h3>
             <p class="prog-desc">누리엔팜의 싱잉볼 명상은 편백 안마봉을 이용한 신체 마사지와 싱잉볼 사운드베스로 몸과 마음의 긴장을 부드럽게 풀어 줍니다. 깊고 은은한 울림에 맞춰 호흡을 고르며 편안히 이완하는 시간입니다. 메인 프로그램을 1개 이상 선택하시면 1인 5,000원으로 함께 추가하실 수 있는 옵션 프로그램입니다.</p>
             <div class="prog-foot">
@@ -1439,9 +1437,9 @@ body.lightbox-open{overflow:hidden}
         <article class="prog-card reveal" data-cat="healing">
           <div class="prog-media">
             <img src="assets/aroma_therapy.jpg" alt="아로마테라피 DIY — 아로마 오일 드롭병과 향수병, 디퓨저가 놓인 나무 트레이" width="1200" height="800" loading="lazy">
-            <span class="prog-tag">치유농업</span>
           </div>
           <div class="prog-body">
+            <div class="prog-meta-row"><span class="prog-tag">치유농업</span></div>
             <h3 class="prog-title">아로마테라피</h3>
             <p class="prog-desc">나에게 필요한 향기의 힘으로 지친 감정과 마음을 부드럽게 어루만져 주는 아로마 클래스. 일상 속에서 편히 사용할 수 있는 다양한 아로마 용품을 직접 만들어 봅니다.</p>
             <div class="prog-foot">
@@ -1455,9 +1453,9 @@ body.lightbox-open{overflow:hidden}
         <article class="prog-card reveal" data-cat="healing">
           <div class="prog-media">
             <img src="assets/tea_roasting.jpg" alt="티테라피 — 정성껏 덖어 병과 티백에 담은 꽃차·잎차" style="object-position:50% 58%" width="1200" height="800" loading="lazy">
-            <span class="prog-tag">치유농업</span>
           </div>
           <div class="prog-body">
+            <div class="prog-meta-row"><span class="prog-tag">치유농업</span></div>
             <h3 class="prog-title">티테라피</h3>
             <p class="prog-desc">꽃차와 잎차를 함께 덖으며 자연스럽게 사회적 상호작용을 나누고, 내가 덖은 차를 다 함께 시음하며 마음을 여는 소통의 감성 티테라피 체험입니다.</p>
             <div class="prog-foot">
@@ -1471,10 +1469,9 @@ body.lightbox-open{overflow:hidden}
         <article class="prog-card prog-card--option reveal" data-cat="healing">
           <div class="prog-media">
             <img src="assets/herb_footbath.jpg" alt="꽃물 허브 족욕 — 꽃과 허브를 우려낸 따뜻한 물에 여러 사람이 발을 담그고 있는 모습" width="1200" height="900" loading="lazy">
-            <span class="prog-tag">치유농업</span>
-            <span class="prog-badge">옵션 · 1인 5,000원</span>
           </div>
           <div class="prog-body">
+            <div class="prog-meta-row"><span class="prog-tag">치유농업</span><span class="prog-badge">옵션 · 1인 5,000원</span></div>
             <h3 class="prog-title">꽃물 허브 족욕</h3>
             <p class="prog-desc">정원의 꽃과 허브를 우려낸 따뜻한 물에 발을 담그는 족욕 체험. 앉아서 이야기를 나누며 하루의 피로를 천천히 풉니다. 메인 프로그램을 1개 이상 선택하시면 1인 5,000원으로 함께 추가하실 수 있는 옵션 프로그램입니다.</p>
             <div class="prog-foot">
@@ -1488,9 +1485,9 @@ body.lightbox-open{overflow:hidden}
         <article class="prog-card reveal" data-cat="harvest">
           <div class="prog-media">
             <img src="assets/seed_gangjeong.jpg" alt="씨앗강정 — 씨앗과 견과를 버무려 도넛 모양으로 빚은 강정" width="900" height="1200" loading="lazy" style="object-position:50% 45%">
-            <span class="prog-tag">수확·식체험</span>
           </div>
           <div class="prog-body">
+            <div class="prog-meta-row"><span class="prog-tag">수확·식체험</span></div>
             <h3 class="prog-title">전통 식체험 · 씨앗강정</h3>
             <p class="prog-desc">씨앗을 관찰하고 소리를 비교하며 파종하는 활동으로 시작합니다. 누리엔팜의 씨앗강정 만들기는 치유농업과 농촌교육농장 철학에 맞춘 커리큘럼으로 진행됩니다.</p>
             <div class="prog-foot">
@@ -1504,9 +1501,9 @@ body.lightbox-open{overflow:hidden}
         <article class="prog-card reveal" data-cat="harvest">
           <div class="prog-media">
             <img src="assets/strawberry_cake.jpg" alt="딸기리스케이크 — 제철 딸기와 식용꽃, 초콜릿으로 꾸민 리스 모양 케이크" width="1200" height="676" loading="lazy">
-            <span class="prog-tag">수확·식체험</span>
           </div>
           <div class="prog-body">
+            <div class="prog-meta-row"><span class="prog-tag">수확·식체험</span></div>
             <h3 class="prog-title">특산물 베이킹 · 제철과일 케이크</h3>
             <p class="prog-desc">진주 대평면 특산물 딸기를 비롯한 제철 과일을 소개하고 직접 활용해 식용꽃, 프레즐과 함께 다양한 모양의 케이크를 만드는 수확·식체험. 보고 만지고 맛보며 지역의 달콤한 제철 매력을 담아갑니다.</p>
             <div class="prog-foot">
@@ -1520,9 +1517,9 @@ body.lightbox-open{overflow:hidden}
         <article class="prog-card reveal" data-cat="harvest">
           <div class="prog-media">
             <img src="assets/millefeuille_nabe.jpg" alt="밀푀유나베 밀키트 — 채소와 버섯, 식용꽃을 겹겹이 쌓아 올린 나베" width="756" height="1008" loading="lazy" style="object-position:50% 45%">
-            <span class="prog-tag">수확·식체험</span>
           </div>
           <div class="prog-body">
+            <div class="prog-meta-row"><span class="prog-tag">수확·식체험</span></div>
             <h3 class="prog-title">푸드아트 테라피 · 밀푀유나베 밀키트</h3>
             <p class="prog-desc">현대의 식문화로 자리 잡은 밀키트를 직접 만들어 보며 가족과의 식생활을 되돌아보고 함께 먹는 식사의 중요성을 살펴봅니다. 꽃과 채소를 겹겹이 쌓아 완성하는 푸드아트로 기분 좋은 성취감까지 담아갑니다.</p>
             <div class="prog-foot">
@@ -1536,9 +1533,9 @@ body.lightbox-open{overflow:hidden}
         <article class="prog-card reveal" data-cat="harvest">
           <div class="prog-media">
             <img src="assets/phytochemical_set.jpg" alt="파이토케미컬 — 허브 바질페스토와 메리골드 꽃차요리솔트" width="864" height="1152" loading="lazy" style="object-position:50% 62%">
-            <span class="prog-tag">파이토케미컬</span>
           </div>
           <div class="prog-body">
+            <div class="prog-meta-row"><span class="prog-tag">파이토케미컬</span></div>
             <h3 class="prog-title">파이토케미컬 · 꽃차솔트 &amp; 허브페스토</h3>
             <p class="prog-desc">꽃과 허브의 식물 영양소(파이토케미컬)를 배우고 현재 식습관을 점검하며, 눈 건강에 도움이 되는 메리골드 꽃차요리솔트와 향긋한 허브페스토를 함께 만들어 우리 가족의 건강한 식탁을 챙겨 보는 시간입니다. 계절 재료와 인원에 따라 금액이 달라 전화로 문의해 주세요.</p>
             <div class="prog-foot">
@@ -1552,9 +1549,9 @@ body.lightbox-open{overflow:hidden}
         <article class="prog-card reveal" data-cat="craft">
           <div class="prog-media">
             <img src="assets/pressed_flower.jpg" alt="압화작품 — 눌러 말린 꽃과 잎을 붙여 만든 압화 무드등에 불이 켜진 모습" width="676" height="1200" loading="lazy" style="object-position:50% 55%">
-            <span class="prog-tag">공예·힐링</span>
           </div>
           <div class="prog-body">
+            <div class="prog-meta-row"><span class="prog-tag">공예·힐링</span></div>
             <h3 class="prog-title">압화 공예</h3>
             <p class="prog-desc">직접 재배한 꽃을 정성껏 눌러 말린 압화로 나만의 그림을 그려 봅니다. 압화 LED 무드등, 부채, 액자, 티코스터 등 일상 어디에 두어도 은은하게 빛나는 작품을 완성합니다.</p>
             <div class="prog-foot">
@@ -1568,9 +1565,9 @@ body.lightbox-open{overflow:hidden}
         <article class="prog-card reveal" data-cat="craft">
           <div class="prog-media">
             <img src="assets/diy_perfume.jpg" alt="수제향수만들기 — 작은 유리 향수병과 리본으로 장식한 노란 파우치" width="900" height="1200" loading="lazy" style="object-position:50% 55%">
-            <span class="prog-tag">공예·힐링</span>
           </div>
           <div class="prog-body">
+            <div class="prog-meta-row"><span class="prog-tag">공예·힐링</span></div>
             <h3 class="prog-title">자존감 수제향수 만들기</h3>
             <p class="prog-desc">나만의 향기는 상대에게 나의 이미지와 따뜻한 기억을 심어 줍니다. 세상 하나뿐인 나의 향기를 직접 조향하며 나를 아끼고 자존감을 높여 보는 시간입니다.</p>
             <div class="prog-foot">
@@ -1584,9 +1581,9 @@ body.lightbox-open{overflow:hidden}
         <article class="prog-card reveal" data-cat="craft">
           <div class="prog-media">
             <img src="assets/terrarium.jpg" alt="테라리움 — 유리병 안에 이끼와 작은 식물, 토끼와 인형 피규어로 꾸민 작은 숲" width="676" height="1200" loading="lazy" style="object-position:50% 50%">
-            <span class="prog-tag">공예·힐링</span>
           </div>
           <div class="prog-body">
+            <div class="prog-meta-row"><span class="prog-tag">공예·힐링</span></div>
             <h3 class="prog-title">그린테라피</h3>
             <p class="prog-desc">반려식물을 돌보고 키우는 과정은 마음의 안정과 작은 보람을 선물합니다. 누리엔팜에서는 식물의 생리적 특성과 삽수 만들기, 삽목, 수경재배 등 다양한 활동으로 식물을 더 깊이 이해하고, 건식·습식 테라리움, 수국 옮겨심기, 다육아트, 미니정원 만들기까지 다채롭게 진행합니다.</p>
             <div class="prog-foot">
@@ -1600,10 +1597,9 @@ body.lightbox-open{overflow:hidden}
         <article class="prog-card prog-card--option reveal" data-cat="farmexp">
           <div class="prog-media">
             <img src="assets/hangari_bbq.jpg" alt="항아리BBQ — 전통 옹기 항아리 안에 숯불을 피워 고기를 구워 먹는 모습" width="900" height="1200" loading="lazy" style="object-position:50% 45%">
-            <span class="prog-tag">농촌체험 · 메인</span>
-            <span class="prog-badge">변동(전화 문의)</span>
           </div>
           <div class="prog-body">
+            <div class="prog-meta-row"><span class="prog-tag">농촌체험 · 메인</span><span class="prog-badge">변동(전화 문의)</span></div>
             <h3 class="prog-title">팜파티 · 항아리BBQ</h3>
             <p class="prog-desc">함께 수확하고, 테이블을 셋팅하고, 음식을 만들고, 디저트까지 완성하는 팜파티 과정은 함께하는 분들과 잊지 못할 추억을 만들어 줍니다. 전통 옹기 항아리 숯불 바비큐와 어우러지는 농촌체험 메인 메뉴입니다. (숙박과 별개 운영 · 인원 및 구성 전화 문의)</p>
             <div class="prog-foot">
@@ -1690,9 +1686,9 @@ body.lightbox-open{overflow:hidden}
         <article class="room-card reveal">
           <div class="room-media">
             <img src="assets/suragan_room.jpg" alt="별관 2 객실 — 원룸형(자바라 분리 침실) · 3층 침대 2 · 화장실 1 · 단독 테라스 테이블" width="640" height="412" loading="lazy">
-            <span class="room-tag">6~10인</span>
           </div>
           <div class="room-body">
+            <span class="room-tag">6~10인</span>
             <div class="room-head">
               <h3 class="room-title">별관 2</h3>
               <div class="room-price"><small>1박 · 6인 기준</small><strong>150,000원</strong></div>
@@ -1721,9 +1717,9 @@ body.lightbox-open{overflow:hidden}
               <strong>큰방 사진 업데이트 예정</strong>
               <span class="rp-sub">별관 1 (큰방) · 14인 수용 · 요금 전화 문의</span>
             </div>
-            <span class="room-tag">14인 수용</span>
           </div>
           <div class="room-body">
+            <span class="room-tag">14인 수용</span>
             <div class="room-head">
               <h3 class="room-title">별관 1 (큰방)</h3>
               <div class="room-price"><span class="price-ask">전화 문의</span></div>
