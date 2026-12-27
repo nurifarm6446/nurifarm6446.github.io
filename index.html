@@ -12,17 +12,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="누리엔팜">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:url" content="https://nurifarm6446.github.io/">
-<link rel="canonical" href="https://nurifarm6446.github.io/">
 <meta property="og:title" content="누리엔팜 | 진주 힐링정원 · 교육·치유농장 with 누리봄이야기">
 <meta property="og:description" content="진양호 곁, 블루베리와 수국을 테마로 한 힐링정원. 싱잉볼 명상·아로마테라피·그린테라피, 수확·식체험, 공예 클래스와 팜스테이 별관 1 (큰방)·별관 2, 본관 10개 객실 펜션 — 경남 진주시 대평면 호반로 453-31.">
-<meta property="og:image" content="https://nurifarm6446.github.io/assets/og_nuribom_sign.jpg">
+<meta property="og:image" content="assets/og_nuribom_sign.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="누리엔팜 | 진주 힐링정원 · 교육·치유농장 with 누리봄이야기">
 <meta name="twitter:description" content="진양호 곁, 블루베리와 수국을 테마로 한 힐링정원 — 진주 대평면 누리엔팜.">
-<meta name="twitter:image" content="https://nurifarm6446.github.io/assets/og_nuribom_sign.jpg">
+<meta name="twitter:image" content="assets/og_nuribom_sign.jpg">
 <link rel="icon" type="image/png" href="assets/favicon_noori_farm.png">
 <link rel="preload" href="assets/singbowl_meditation.jpg" as="image">
 <script type="application/ld+json">
@@ -31,8 +29,7 @@
   "@graph": [
     {
       "@type": ["LocalBusiness", "TouristAttraction"],
-      "@id": "https://nurifarm6446.github.io/#nurin-farm",
-      "url": "https://nurifarm6446.github.io/",
+      "@id": "#nurin-farm",
       "name": "누리엔팜",
       "alternateName": ["누리봄이야기 농촌교육농장", "누리봄이야기"],
       "description": "경남 진주시 대평면 호반로 453-31(진양호 호반)에 위치한 농촌교육농장이자 치유농장. 대표는 문소연이며 누리봄이야기(강봉순 대표)와 함께합니다. 블루베리와 수국을 테마로 한 진양호 호반의 힐링정원을 무대로 싱잉볼 명상·아로마테라피·그린테라피·꽃물 허브 족욕 같은 치유농업 프로그램, 제철과일 케이크·밀푀유나베 밀키트·씨앗강정 같은 수확·식체험, 압화작품·수제향수만들기·테라리움 같은 공예·힐링 클래스를 운영합니다. 팜스테이 숙박 시설로는 농장 안 별관 1 (큰방)·별관 2 두 객실과 본관 10개 객실의 펜션을 함께 운영합니다. 맞춤형 외부출강도 가능합니다(외부 체험 강사가 학교·복지관·기관·기업 등 현장 방문 강의 · 일정·비용 전화 문의).",
@@ -133,8 +130,7 @@
     },
     {
       "@type": "FAQPage",
-      "@id": "https://nurifarm6446.github.io/#faq-schema",
-      "url": "https://nurifarm6446.github.io/",
+      "@id": "#faq-schema",
       "mainEntity": [
         {
           "@type": "Question",
@@ -906,6 +902,12 @@ input[type="range"]#estRange:focus-visible{outline:2px solid var(--on-dark-blue)
 .room-card{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:var(--shadow-card)}
 .room-media{position:relative;background:var(--paper-2)}
 .room-media > img{width:100%;height:auto;aspect-ratio:640/412;object-fit:cover;display:block}
+.room-thumbs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px 0;background:var(--paper)}
+.room-thumb{display:flex;align-items:center;gap:8px;padding:5px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper-2);color:var(--ink-soft);font:inherit;font-size:.78rem;font-weight:600;cursor:pointer;text-align:left;transition:border-color .18s ease,background-color .18s ease,color .18s ease;-webkit-tap-highlight-color:transparent}
+.room-thumb:hover{border-color:var(--forest)}
+.room-thumb.is-active{border-color:var(--forest);background:#EDF3EE;color:var(--forest)}
+.room-thumb img{width:46px;height:30px;border-radius:7px;object-fit:cover;flex:none;display:block}
+.room-thumb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .room-tag{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;background:var(--paper-2);font-size:.76rem;font-weight:700;color:var(--forest);line-height:1;margin-bottom:8px;width:fit-content}
 .room-placeholder{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;aspect-ratio:640/412;padding:26px;overflow:hidden;background:radial-gradient(120% 120% at 15% 10%,#2E5240 0%,#1C3327 55%,#14261D 100%);color:var(--on-dark)}
 .room-placeholder::before{content:"";position:absolute;inset:-18%;background-image:url('assets/logo_noori_farm.png');background-repeat:no-repeat;background-position:center;background-size:54%;opacity:.15;pointer-events:none}
@@ -1717,11 +1719,17 @@ body.lightbox-open{overflow:hidden}
 
         <!-- 별관 1 (큰방) -->
         <article class="room-card reveal">
-          <div class="room-media">
-            <div class="room-placeholder">
-              <img class="rp-logo" src="assets/logo_noori_farm.png" alt="" width="58" height="58" loading="lazy">
-              <strong>큰방 사진 업데이트 예정</strong>
-              <span class="rp-sub">별관 1 (큰방) · 14인 수용 · 요금 전화 문의</span>
+          <div class="room-media" data-room-gallery>
+            <img id="bigroomMainImg" src="assets/bigroom_living.jpg" alt="별관 1 (큰방) — 원목 천장과 벽난로가 있는 넓은 거실" width="1600" height="1030" loading="lazy">
+            <div class="room-thumbs" role="group" aria-label="별관 1 (큰방) 사진 선택">
+              <button type="button" class="room-thumb is-active" data-src="assets/bigroom_living.jpg" data-alt="별관 1 (큰방) — 원목 천장과 벽난로가 있는 넓은 거실" aria-pressed="true">
+                <img src="assets/bigroom_living.jpg" alt="" width="46" height="30" loading="lazy">
+                <span>큰 거실 · 벽난로</span>
+              </button>
+              <button type="button" class="room-thumb" data-src="assets/bigroom_loft.jpg" data-alt="별관 1 (큰방) — 원목 계단과 복층 휴식 공간" aria-pressed="false">
+                <img src="assets/bigroom_loft.jpg" alt="" width="46" height="30" loading="lazy">
+                <span>원목 계단 · 복층</span>
+              </button>
             </div>
           </div>
           <div class="room-body">
@@ -1911,7 +1919,7 @@ body.lightbox-open{overflow:hidden}
             </div>
           </div>
           <div class="album-meta">
-            <span class="album-count">9장</span>
+            <span class="album-count">11장</span>
             <span class="album-note">추가 사진 업데이트 예정</span>
           </div>
         </header>
@@ -1927,6 +1935,20 @@ body.lightbox-open{overflow:hidden}
             <button type="button" class="gallery-item" data-caption="밧줄놀이터" aria-label="전경 및 시설 사진첩 · 밧줄놀이터 사진 크게 보기">
               <img src="assets/rope_playground.jpg" alt="밧줄놀이터 — 무지개색 그물망과 밧줄 놀이시설이 있는 야외 놀이 공간" width="640" height="360" loading="lazy">
               <span class="gallery-cap">밧줄놀이터</span>
+              <span class="gallery-zoom" aria-hidden="true"><svg class="ico"><use href="#ic-zoom"/></svg></span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="gallery-item" data-caption="별관 1 (큰방) · 큰 거실과 벽난로" aria-label="전경 및 시설 사진첩 · 별관 1 큰방 큰 거실과 벽난로 사진 크게 보기">
+              <img src="assets/bigroom_living.jpg" alt="별관 1 (큰방) — 원목 천장과 붉은 벽돌 벽난로가 있는 넓은 거실" width="1600" height="1030" loading="lazy">
+              <span class="gallery-cap">별관 1 (큰방) · 큰 거실<small>벽난로 · 좌식 테이블</small></span>
+              <span class="gallery-zoom" aria-hidden="true"><svg class="ico"><use href="#ic-zoom"/></svg></span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="gallery-item" data-caption="별관 1 (큰방) · 원목 계단과 복층" aria-label="전경 및 시설 사진첩 · 별관 1 큰방 원목 계단과 복층 사진 크게 보기">
+              <img src="assets/bigroom_loft.jpg" alt="별관 1 (큰방) — 원목 계단과 아치형 창이 있는 복층 휴식 공간" width="1600" height="1030" loading="lazy">
+              <span class="gallery-cap">별관 1 (큰방) · 복층 계단<small>원목 인테리어 · 14인 수용</small></span>
               <span class="gallery-zoom" aria-hidden="true"><svg class="ico"><use href="#ic-zoom"/></svg></span>
             </button>
           </li>
@@ -2523,6 +2545,26 @@ body.lightbox-open{overflow:hidden}
       cur.index = (cur.index + dir + a.items.length) % a.items.length;
       renderLightbox();
     }
+    /* ---------- Room 2-photo switcher ---------- */
+    $$('[data-room-gallery]').forEach(function(wrap){
+      var main = wrap.querySelector(':scope > img');
+      var thumbs = $$('.room-thumb', wrap);
+      if (!main || !thumbs.length) return;
+      thumbs.forEach(function(btn){
+        btn.addEventListener('click', function(){
+          var src = btn.getAttribute('data-src');
+          var alt = btn.getAttribute('data-alt') || '';
+          if (src) main.src = src;
+          main.alt = alt;
+          thumbs.forEach(function(b){
+            var on = b === btn;
+            b.classList.toggle('is-active', on);
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+        });
+      });
+    });
+
     $$('.album-grid').forEach(function(grid){
       var key = grid.getAttribute('data-album');
       var btns = $$('.gallery-item', grid);
