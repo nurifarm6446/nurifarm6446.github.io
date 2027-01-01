@@ -936,8 +936,11 @@ input[type="range"]#estRange:focus-visible{outline:2px solid var(--on-dark-blue)
 .room-grid{display:grid;gap:24px;margin-top:38px}
 .room-card{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:var(--shadow-card)}
 .room-media{position:relative;background:var(--paper-2)}
-.room-media > img{width:100%;height:auto;aspect-ratio:640/412;object-fit:cover;display:block}
+.room-media > img{width:100%;height:auto;aspect-ratio:640/412;object-fit:cover;display:block;cursor:zoom-in}
+.room-media > img:focus-visible{outline:3px solid var(--forest);outline-offset:-3px}
 .room-thumbs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px 0;background:var(--paper)}
+.room-thumbs--5{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:560px){.room-thumbs--5{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .room-thumb{display:flex;align-items:center;gap:8px;padding:5px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper-2);color:var(--ink-soft);font:inherit;font-size:.78rem;font-weight:600;cursor:pointer;text-align:left;transition:border-color .18s ease,background-color .18s ease,color .18s ease;-webkit-tap-highlight-color:transparent}
 .room-thumb:hover{border-color:var(--forest)}
 .room-thumb.is-active{border-color:var(--forest);background:#EDF3EE;color:var(--forest)}
@@ -1475,10 +1478,10 @@ body.lightbox-open{overflow:hidden}
       <a href="#story">농장 이야기</a>
       <a href="#programs">체험 프로그램</a>
       <a href="#stay">팜스테이 숙박</a>
-      <a href="#nearby">주변 즐길거리</a>
       <a href="#gallery">사진첩</a>
       <a href="#reviews">방문 후기</a>
       <a href="#visit">오시는 길</a>
+      <a href="#nearby">주변 즐길거리</a>
     </nav>
 
     <div class="header-actions">
@@ -1500,12 +1503,12 @@ body.lightbox-open{overflow:hidden}
     <a class="mm-link" href="#story">농장 이야기 <svg class="ico" aria-hidden="true"><use href="#ic-arrow-right"/></svg></a>
     <a class="mm-link" href="#programs">체험 프로그램 <svg class="ico" aria-hidden="true"><use href="#ic-arrow-right"/></svg></a>
     <a class="mm-link" href="#stay">팜스테이 숙박 (별관 1·2 · 본관 10객실) <svg class="ico" aria-hidden="true"><use href="#ic-arrow-right"/></svg></a>
-    <a class="mm-link" href="#nearby">주변 즐길거리 (진주 명소 · 축제) <svg class="ico" aria-hidden="true"><use href="#ic-arrow-right"/></svg></a>
     <a class="mm-link" href="#gallery">사진첩 <svg class="ico" aria-hidden="true"><use href="#ic-arrow-right"/></svg></a>
     <a class="mm-link" href="#reviews">방문 후기 <svg class="ico" aria-hidden="true"><use href="#ic-arrow-right"/></svg></a>
     <a class="mm-link" href="#faq">자주 묻는 질문 <svg class="ico" aria-hidden="true"><use href="#ic-arrow-right"/></svg></a>
     <a class="mm-link" href="#outing">맞춤형 외부출강 · 강의 문의 <svg class="ico" aria-hidden="true"><use href="#ic-arrow-right"/></svg></a>
     <a class="mm-link" href="#visit">오시는 길 · 예약 <svg class="ico" aria-hidden="true"><use href="#ic-arrow-right"/></svg></a>
+    <a class="mm-link" href="#nearby">주변 즐길거리 (진주 명소 · 축제) <svg class="ico" aria-hidden="true"><use href="#ic-arrow-right"/></svg></a>
   </nav>
   <div class="mm-cta">
     <a class="btn btn-primary btn-lg" href="tel:01073756446"><svg class="ico" aria-hidden="true"><use href="#ic-phone"/></svg> 상담 전화 010-7375-6446</a>
@@ -1927,10 +1930,20 @@ body.lightbox-open{overflow:hidden}
       </div>
 
       <div class="room-grid">
-        <!-- 별관 2 -->
+        <!-- 별관 2 (작은방) -->
         <article class="room-card reveal">
-          <div class="room-media">
-            <img src="assets/suragan_room.jpg" alt="별관 2 객실 — 원룸형(자바라 분리 침실) · 3층 침대 2 · 화장실 1 · 단독 테라스 테이블" width="640" height="412" loading="lazy">
+          <div class="room-media" data-room-gallery data-room-name="별관 2 (작은방)">
+            <img id="smallroomMainImg" src="assets/smallroom_interior.jpg" alt="별관 2 (작은방) — 원목 천장과 미니 주방, 4인 식탁·러그, 마당으로 통하는 문이 있는 실내" width="1024" height="683" loading="lazy" tabindex="0" role="button" aria-label="별관 2 (작은방) 사진 크게 보기">
+            <div class="room-thumbs" role="group" aria-label="별관 2 (작은방) 사진 선택">
+              <button type="button" class="room-thumb is-active" data-src="assets/smallroom_interior.jpg" data-alt="별관 2 (작은방) — 원목 천장과 미니 주방, 4인 식탁·러그, 마당으로 통하는 문이 있는 실내" aria-pressed="true">
+                <img src="assets/smallroom_interior.jpg" alt="별관 2 (작은방) 실내·주방·식탁 미리보기" width="46" height="30" loading="lazy">
+                <span>실내 · 주방</span>
+              </button>
+              <button type="button" class="room-thumb" data-src="assets/suragan_room.jpg" data-alt="별관 2 객실 — 원룸형(자바라 분리 침실) · 3층 침대 2 · 화장실 1 · 단독 테라스 테이블" aria-pressed="false">
+                <img src="assets/suragan_room.jpg" alt="별관 2 (작은방) 침대 공간 미리보기" width="46" height="30" loading="lazy">
+                <span>침대 공간</span>
+              </button>
+            </div>
           </div>
           <div class="room-body">
             <span class="room-tag">6~10인</span>
@@ -1956,16 +1969,28 @@ body.lightbox-open{overflow:hidden}
 
         <!-- 별관 1 (큰방) -->
         <article class="room-card reveal">
-          <div class="room-media" data-room-gallery>
-            <img id="bigroomMainImg" src="assets/bigroom_living.jpg" alt="별관 1 (큰방) — 원목 천장과 벽난로가 있는 넓은 거실" width="1600" height="1030" loading="lazy">
-            <div class="room-thumbs" role="group" aria-label="별관 1 (큰방) 사진 선택">
-              <button type="button" class="room-thumb is-active" data-src="assets/bigroom_living.jpg" data-alt="별관 1 (큰방) — 원목 천장과 벽난로가 있는 넓은 거실" aria-pressed="true">
+          <div class="room-media" data-room-gallery data-room-name="별관 1 (큰방)">
+            <img id="bigroomMainImg" src="assets/bigroom_living.jpg" alt="별관 1 (큰방) — 원목 천장과 붉은 벽돌 벽난로, 큰 창과 좌식 테이블이 있는 넓은 거실" width="855" height="544" loading="lazy" tabindex="0" role="button" aria-label="별관 1 (큰방) 사진 크게 보기">
+            <div class="room-thumbs room-thumbs--5" role="group" aria-label="별관 1 (큰방) 사진 선택">
+              <button type="button" class="room-thumb is-active" data-src="assets/bigroom_living.jpg" data-alt="별관 1 (큰방) — 원목 천장과 붉은 벽돌 벽난로, 큰 창과 좌식 테이블이 있는 넓은 거실" aria-pressed="true">
                 <img src="assets/bigroom_living.jpg" alt="별관 1 (큰방) 거실·벽난로 미리보기" width="46" height="30" loading="lazy">
-                <span>큰 거실 · 벽난로</span>
+                <span>거실 · 벽난로</span>
               </button>
-              <button type="button" class="room-thumb" data-src="assets/bigroom_loft.jpg" data-alt="별관 1 (큰방) — 원목 계단과 복층 휴식 공간" aria-pressed="false">
-                <img src="assets/bigroom_loft.jpg" alt="별관 1 (큰방) 원목 계단·복층 미리보기" width="46" height="30" loading="lazy">
-                <span>원목 계단 · 복층</span>
+              <button type="button" class="room-thumb" data-src="assets/bigroom_kitchen.jpg" data-alt="별관 1 (큰방) — 미니 주방과 미닫이문 너머 거실·벽난로가 보이는 공간" aria-pressed="false">
+                <img src="assets/bigroom_kitchen.jpg" alt="별관 1 (큰방) 주방·거실 미리보기" width="46" height="30" loading="lazy">
+                <span>주방 · 거실</span>
+              </button>
+              <button type="button" class="room-thumb" data-src="assets/bigroom_stairs.jpg" data-alt="별관 1 (큰방) — 원목 계단과 옥침대, 샹들리에, 노래방 기기가 있는 공간" aria-pressed="false">
+                <img src="assets/bigroom_stairs.jpg" alt="별관 1 (큰방) 원목 계단·옥침대 미리보기" width="46" height="30" loading="lazy">
+                <span>계단 · 옥침대</span>
+              </button>
+              <button type="button" class="room-thumb" data-src="assets/bigroom_loft.jpg" data-alt="별관 1 (큰방) — 원목 난간과 구름 조명이 있는 복층 2층 공간" aria-pressed="false">
+                <img src="assets/bigroom_loft.jpg" alt="별관 1 (큰방) 복층 공간 미리보기" width="46" height="30" loading="lazy">
+                <span>복층 공간</span>
+              </button>
+              <button type="button" class="room-thumb" data-src="assets/bigroom_group.jpg" data-alt="별관 1 (큰방) — 창문 너머로 보이는 단체 모임 이용 모습 (참석자 얼굴 블러 처리)" aria-pressed="false">
+                <img src="assets/bigroom_group.jpg" alt="별관 1 (큰방) 단체 모임 미리보기" width="46" height="30" loading="lazy">
+                <span>단체 모임</span>
               </button>
             </div>
           </div>
@@ -2004,380 +2029,6 @@ body.lightbox-open{overflow:hidden}
           <li><svg class="ico" aria-hidden="true"><use href="#ic-drop"/></svg>샤워</li>
         </ul>
       </div>
-    </div>
-  </section>
-
-  <!-- ============ Nearby (주변 즐길거리) ============ -->
-  <section class="section nearby" id="nearby" aria-labelledby="nearbyTitle">
-    <div class="container">
-      <div class="sec-head reveal">
-        <span class="sec-label">주변 즐길거리 · 진주 여행</span>
-        <h2 class="sec-title" id="nearbyTitle">농장에서 차로 10~40분,<br>함께 즐기기 좋은 진주 명소</h2>
-        <p class="sec-sub">진양호 호반 누리엔팜을 중심으로 가까운 박물관·호수·역사 명소와 사계절 축제를 모았습니다. 차량 소요시간·거리는 누리엔팜(대평면 호반로 453-31)을 출발점으로 한 TMAP 길찾기 기준(2027년 1월 1일 조회)이고, 운영 정보는 방문 전 공식 안내에서 한 번 더 확인해 주세요.</p>
-      </div>
-
-      <div class="nearby-tabs" role="group" aria-label="주변 즐길거리 분류">
-        <button type="button" class="nearby-tab" data-nfilter="all" aria-pressed="true">전체 <span class="cnt">13</span></button>
-        <button type="button" class="nearby-tab" data-nfilter="spot" aria-pressed="false">가까운 명소 <span class="cnt">9</span></button>
-        <button type="button" class="nearby-tab" data-nfilter="festival" aria-pressed="false">사계절 축제·박람회 <span class="cnt">4</span></button>
-      </div>
-
-      <!-- 가까운 명소 -->
-      <div class="nearby-group" data-ngroup="spot">
-        <h3 class="nearby-group-title">가까운 명소 <small>상시 방문 · 차량 10~40분</small></h3>
-        <div class="nearby-grid">
-          <!-- 1. 진주청동기문화박물관 -->
-          <article class="nearby-card reveal" data-cat="spot">
-            <div class="nearby-media">
-              <img src="assets/nearby/bronze_museum.jpg" alt="진주 대평리 유적에서 출토된 청동기시대 항아리" width="1000" height="625" loading="lazy">
-            </div>
-            <div class="nearby-body">
-              <div class="nearby-meta">
-                <span class="nearby-badge nearby-badge--time"><svg class="ico" aria-hidden="true"><use href="#ic-car"/></svg>차량 약 12분</span>
-                <span class="nearby-dist">9.0km</span>
-              </div>
-              <h3 class="nearby-name">진주청동기문화박물관</h3>
-              <p class="nearby-desc">누리엔팜과 같은 대평면! 대평리 유적에서 나온 청동기시대 유물을 만나는 시립 박물관이에요. 아이와 함께 선사시대를 둘러보기 좋아요.</p>
-              <ul class="nearby-facts">
-                <li>관람 <strong>10:00~18:00</strong>(입장 마감 17:30) · 월요일·1월 1일·설·추석 휴관</li>
-                <li>어른 2,000원(진주시민 50% 감경) · 매주 수요일 ‘문화가 있는 날’ 무료</li>
-                <li>지금 전시: 기획전 ‘남강, 가라앉은 이야기’(~2027.2.14) · 테마전 ‘진주로 돌아온 대평무덤’</li>
-              </ul>
-              <div class="nearby-links">
-                <a class="nearby-link nearby-link--primary" href="https://place.map.kakao.com/595176290" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-pin"/></svg>카카오맵 길찾기</a>
-                <a class="nearby-link" href="https://www.jinju.go.kr/05851/05867.web" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-external"/></svg>공식 안내</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 2. 진양호공원 -->
-          <article class="nearby-card reveal" data-cat="spot">
-            <div class="nearby-media">
-              <img src="assets/nearby/jinyangho_park.jpg" alt="진양호 호수와 호반의 섬들, 멀리 산줄기가 보이는 풍경" width="1000" height="625" loading="lazy">
-            </div>
-            <div class="nearby-body">
-              <div class="nearby-meta">
-                <span class="nearby-badge nearby-badge--time"><svg class="ico" aria-hidden="true"><use href="#ic-car"/></svg>차량 약 21분</span>
-                <span class="nearby-dist">10.6km</span>
-              </div>
-              <h3 class="nearby-name">진양호공원</h3>
-              <p class="nearby-desc">호수를 따라 이어지는 노을길과 무장애 데크 산책로가 있는 진주의 대표 호반 공원. 해질녘 수면 위로 번지는 노을이 특히 아름다워요.</p>
-              <ul class="nearby-facts">
-                <li>진양호 노을길 약 6km(왕복 100분) · 노을 전망 데크로드 2.2km</li>
-                <li>진양호전망대는 리모델링 공사로 <strong>2027년 5월 말까지</strong> 출입 제한</li>
-                <li>함께: 진양호동물원 · 꿈키움동산(10:00~17:00, 화요일 휴무) · 진양호 우드랜드</li>
-              </ul>
-              <div class="nearby-links">
-                <a class="nearby-link nearby-link--primary" href="https://place.map.kakao.com/10774424" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-pin"/></svg>카카오맵 길찾기</a>
-                <a class="nearby-link" href="https://www.jinju.go.kr/park/main.web" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-external"/></svg>공식 안내</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 3. 진양호동물원 -->
-          <article class="nearby-card reveal" data-cat="spot">
-            <div class="nearby-media">
-              <img src="assets/nearby/jinyangho_zoo.jpg" alt="파란 하늘 아래 호랑이 조형물이 올라가 있는 진양호동물원 나무 간판" width="1000" height="625" loading="lazy">
-            </div>
-            <div class="nearby-body">
-              <div class="nearby-meta">
-                <span class="nearby-badge nearby-badge--time"><svg class="ico" aria-hidden="true"><use href="#ic-car"/></svg>차량 약 22분</span>
-                <span class="nearby-dist">11.5km</span>
-              </div>
-              <h3 class="nearby-name">진양호동물원</h3>
-              <p class="nearby-desc">경남 최초의 동물원. 호랑이·곰·독수리 등 45종 290여 마리가 살고 있어요. 어른 1,000원으로 부담 없이 아이와 한 바퀴 돌기 좋아요.</p>
-              <ul class="nearby-facts">
-                <li>동절기(11~2월) <strong>09:00~17:00</strong>(입장 마감 16:00) · 하절기 09:00~18:00</li>
-                <li>매주 화요일 휴무(화요일이 공휴일이면 다음 날) · 어른 1,000원 · 청소년 800원 · 어린이 500원</li>
-                <li>2027년 하반기 새 생태동물원 착공 예정 — 현재 자리에서 그대로 운영</li>
-              </ul>
-              <div class="nearby-links">
-                <a class="nearby-link nearby-link--primary" href="https://place.map.kakao.com/8093535" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-pin"/></svg>카카오맵 길찾기</a>
-                <a class="nearby-link" href="https://www.jinju.go.kr/park/00290/00320.web" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-external"/></svg>공식 안내</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 4. 촉석루 · 진주성 -->
-          <article class="nearby-card reveal" data-cat="spot">
-            <div class="nearby-media">
-              <img src="assets/nearby/chokseongnu.jpg" alt="푸른 하늘 아래 남강 절벽 위 성곽에 세워진 촉석루" width="1000" height="625" loading="lazy">
-            </div>
-            <div class="nearby-body">
-              <div class="nearby-meta">
-                <span class="nearby-badge nearby-badge--time"><svg class="ico" aria-hidden="true"><use href="#ic-car"/></svg>차량 약 22분</span>
-                <span class="nearby-dist">14.6km</span>
-              </div>
-              <h3 class="nearby-name">촉석루 · 진주성</h3>
-              <p class="nearby-desc">남강 절벽 위에 선 진주의 상징 촉석루. 성곽을 따라 걷다 보면 남강과 진주 시내가 한눈에 들어와요.</p>
-              <ul class="nearby-facts">
-                <li>진주성 동절기 개방 05:00~22:00 · 유료 관람 09:00~18:00</li>
-                <li>명승 지정 기념으로 <strong>2027년 2월 9일까지 진주성 무료 개방</strong>(평소 어른 2,000원)</li>
-                <li>함께: 국립진주박물관(진주성 안 · 09:00~18:00 · 월요일 휴관) — 현재 전시는 2028년 말까지 계속</li>
-              </ul>
-              <div class="nearby-links">
-                <a class="nearby-link nearby-link--primary" href="https://place.map.kakao.com/11243775" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-pin"/></svg>카카오맵 길찾기</a>
-                <a class="nearby-link" href="https://www.jinju.go.kr/02232/02818/02238.web" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-external"/></svg>공식 안내</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 5. 김시민호 -->
-          <article class="nearby-card reveal" data-cat="spot">
-            <div class="nearby-media">
-              <img src="assets/nearby/kimsiminho.jpg" alt="진주 남강과 진주교, 강변 산책로가 펼쳐진 풍경" width="1000" height="625" loading="lazy">
-            </div>
-            <div class="nearby-body">
-              <div class="nearby-meta">
-                <span class="nearby-badge nearby-badge--time"><svg class="ico" aria-hidden="true"><use href="#ic-car"/></svg>차량 약 19분</span>
-                <span class="nearby-dist">13.1km</span>
-              </div>
-              <h3 class="nearby-name">김시민호 (남강 유람선)</h3>
-              <p class="nearby-desc">물빛나루쉼터에서 출발해 촉석루·진주성 앞을 지나 진주교를 돌아오는 남강 유람선. 약 30분 코스로 남강과 진주성을 가까이서 볼 수 있어요.</p>
-              <ul class="nearby-facts">
-                <li>탑승: 물빛나루쉼터(망경로 195) · 055-761-3691</li>
-                <li>대인 8,000원 · 소인(만 12세 이하) 4,000원 · 만 3세 미만 무료</li>
-                <li>매주 월요일 휴항 · <strong>동절기(12~2월) 미운항, 2027년 3월 운항 재개</strong></li>
-                <li>진주시 유람선 홈페이지에서 미리 예약(이틀 뒤~14일) · 출항 20분 전 도착</li>
-              </ul>
-              <div class="nearby-links">
-                <a class="nearby-link nearby-link--primary" href="https://place.map.kakao.com/642961511" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-pin"/></svg>카카오맵 길찾기</a>
-                <a class="nearby-link" href="https://www.jinju.go.kr/cruiseship/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-external"/></svg>공식 안내 · 예약</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 6. 소망진산 유등공원 · 물빛나루쉼터 -->
-          <article class="nearby-card reveal" data-cat="spot">
-            <div class="nearby-media">
-              <img src="assets/nearby/somang_park.jpg" alt="밤에 불이 켜진 진주 남강과 진주교 일대 야경" width="1000" height="625" loading="lazy">
-            </div>
-            <div class="nearby-body">
-              <div class="nearby-meta">
-                <span class="nearby-badge nearby-badge--time"><svg class="ico" aria-hidden="true"><use href="#ic-car"/></svg>차량 약 20분</span>
-                <span class="nearby-dist">13.9km</span>
-              </div>
-              <h3 class="nearby-name">소망진산 유등공원 · 물빛나루쉼터</h3>
-              <p class="nearby-desc">진주성 야경을 한눈에 담는 야경 명소. 해질녘 유등에 불이 켜지면 전망 쉼터와 소망데크에서 남강 너머 진주성 야경을 즐겨보세요.</p>
-              <ul class="nearby-facts">
-                <li>야외 공원 24시간 개방 · 해질녘 야간 점등</li>
-                <li>진주남강유등전시관 10:00~18:00(동절기) · 월요일 휴관 · 어른 2,000원</li>
-                <li>무장애 산책로 — 유모차·휠체어로 오르기 편해요</li>
-                <li>유람선 김시민호 승선장 물빛나루쉼터가 바로 아래</li>
-              </ul>
-              <div class="nearby-links">
-                <a class="nearby-link nearby-link--primary" href="https://place.map.kakao.com/27348840" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-pin"/></svg>카카오맵 길찾기</a>
-                <a class="nearby-link" href="https://www.jinju.go.kr/yudeung/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-external"/></svg>유등전시관 안내</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 7. 월아산 숲속의 진주 -->
-          <article class="nearby-card reveal" data-cat="spot">
-            <div class="nearby-media">
-              <img src="assets/nearby/wolasan.jpg" alt="가을 단풍으로 물든 월아산과 숲속의 진주 정원 전경" width="1000" height="625" loading="lazy">
-            </div>
-            <div class="nearby-body">
-              <div class="nearby-meta">
-                <span class="nearby-badge nearby-badge--time"><svg class="ico" aria-hidden="true"><use href="#ic-car"/></svg>차량 약 35분</span>
-                <span class="nearby-dist">31.6km</span>
-              </div>
-              <h3 class="nearby-name">월아산 숲속의 진주</h3>
-              <p class="nearby-desc">달빛정원·작가정원·수국동산이 어우러진 산림정원. 2026년 4월 경상남도 지방정원으로 등록된, 저녁 늦게까지 열려 있는 힐링 숲이에요.</p>
-              <ul class="nearby-facts">
-                <li>입장 무료 · 동절기 09:00~22:00 / 하절기 09:00~23:00</li>
-                <li>우드랜드·산림레포츠 등 일부 시설은 매주 화요일 휴무(시설별 운영시간 확인)</li>
-                <li>주차 가능 · 문의 055-746-3670</li>
-              </ul>
-              <div class="nearby-links">
-                <a class="nearby-link nearby-link--primary" href="https://place.map.kakao.com/1229499552" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-pin"/></svg>카카오맵 길찾기</a>
-                <a class="nearby-link" href="https://www.jinju.go.kr/forestjinju/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-external"/></svg>공식 안내</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 8. 진주익룡발자국전시관 -->
-          <article class="nearby-card reveal" data-cat="spot">
-            <div class="nearby-media">
-              <img src="assets/nearby/pterosaur.jpg" alt="진주익룡발자국전시관 외관과 건물 벽면의 익룡 조형물" width="1000" height="625" loading="lazy">
-            </div>
-            <div class="nearby-body">
-              <div class="nearby-meta">
-                <span class="nearby-badge nearby-badge--time"><svg class="ico" aria-hidden="true"><use href="#ic-car"/></svg>차량 약 27분</span>
-                <span class="nearby-dist">20.0km</span>
-              </div>
-              <h3 class="nearby-name">진주익룡발자국전시관</h3>
-              <p class="nearby-desc">진주에서 발견된 익룡 발자국 화석을 직접 보는 전시관. 공룡을 좋아하는 아이와 함께 들르기 좋아요.</p>
-              <ul class="nearby-facts">
-                <li>연중 <strong>10:00~18:00</strong>(입장 마감 17:30) · 월요일·1월 1일·설·추석 휴관</li>
-                <li>어른 2,000원 · 청소년·군인 1,000원 · 어린이 500원(진주시민 50%)</li>
-                <li>20~40인 단체는 이틀 전까지 홈페이지 예약</li>
-              </ul>
-              <div class="nearby-links">
-                <a class="nearby-link nearby-link--primary" href="https://place.map.kakao.com/1295588018" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-pin"/></svg>카카오맵 길찾기</a>
-                <a class="nearby-link" href="https://www.jinju.go.kr/ptero/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-external"/></svg>공식 안내</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 9. 경상남도수목원 (무료 사진 없음 — 일러스트 카드) -->
-          <article class="nearby-card reveal" data-cat="spot">
-            <div class="nearby-media nearby-media--art nearby-art--tree" role="img" aria-label="경상남도수목원의 숲을 표현한 나무 일러스트">
-              <svg class="nearby-art-ico" viewBox="0 0 200 200" aria-hidden="true"><use href="#art-tree"/></svg>
-            </div>
-            <div class="nearby-body">
-              <div class="nearby-meta">
-                <span class="nearby-badge nearby-badge--time"><svg class="ico" aria-hidden="true"><use href="#ic-car"/></svg>차량 약 40분</span>
-                <span class="nearby-dist">39.1km</span>
-              </div>
-              <h3 class="nearby-name">경상남도수목원</h3>
-              <p class="nearby-desc">계절마다 다른 식물과 숲길을 걷는 경남의 대표 수목원. 울창한 숲 그늘이 있어 봄·여름 나들이 코스로 좋아요.</p>
-              <ul class="nearby-facts">
-                <li>동절기(11~2월) 09:00~17:00(입장 마감 16:00) · 하절기 09:00~18:00</li>
-                <li>매주 월요일·1월 1일·설·추석 휴원</li>
-                <li>어른 1,500원 · 청소년·군인 1,000원 · 어린이 500원 · 주차 372대</li>
-              </ul>
-              <div class="nearby-links">
-                <a class="nearby-link nearby-link--primary" href="https://place.map.kakao.com/8181046" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-pin"/></svg>카카오맵 길찾기</a>
-                <a class="nearby-link" href="https://www.gyeongnam.go.kr/tree/index.gyeong" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-external"/></svg>공식 안내</a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <!-- 사계절 축제 · 박람회 -->
-      <div class="nearby-group" data-ngroup="festival">
-        <h3 class="nearby-group-title">사계절 축제 · 박람회 <small>계절마다 다른 진주</small></h3>
-        <div class="nearby-grid">
-          <!-- 10. 진주남강유등축제 -->
-          <article class="nearby-card reveal" data-cat="festival">
-            <div class="nearby-media">
-              <img src="assets/nearby/yudeung.jpg" alt="유등축제 기간 밤하늘 아래 불빛으로 장식된 진주성 성문" width="1000" height="625" loading="lazy">
-            </div>
-            <div class="nearby-body">
-              <div class="nearby-meta">
-                <span class="nearby-badge"><svg class="ico" aria-hidden="true"><use href="#ic-calendar"/></svg>매년 10월</span>
-                <span class="nearby-dist">진주성 · 진주남강 일원</span>
-              </div>
-              <h3 class="nearby-name">진주남강유등축제</h3>
-              <p class="nearby-desc">진주성과 남강 일원을 수놓는 빛의 축제. 2026년에는 10월 3일~18일 16일간 열렸어요.</p>
-              <ul class="nearby-facts">
-                <li>2026년 10월 3일(토)~18일(일) · 진주성·진주남강 일원 · 무료</li>
-                <li>2027년 일정은 아직 발표 전 — 매년 10월 초 개최</li>
-                <li>같은 기간 개천예술제·코리아드라마페스티벌도 함께 열려요</li>
-                <li>축제 기간 김시민호는 밤 10시대까지 운항 연장</li>
-              </ul>
-              <div class="nearby-links">
-                <a class="nearby-link nearby-link--primary" href="https://place.map.kakao.com/8601704" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-pin"/></svg>카카오맵 길찾기</a>
-                <a class="nearby-link" href="https://yudeung.com/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-external"/></svg>공식 안내</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 11. 진주국제농식품박람회 (일러스트 카드) -->
-          <article class="nearby-card reveal" data-cat="festival">
-            <div class="nearby-media nearby-media--art nearby-art--harvest" role="img" aria-label="햇살과 새싹을 그린 농업 박람회 일러스트">
-              <svg class="nearby-art-ico" viewBox="0 0 200 200" aria-hidden="true"><use href="#art-harvest"/></svg>
-            </div>
-            <div class="nearby-body">
-              <div class="nearby-meta">
-                <span class="nearby-badge"><svg class="ico" aria-hidden="true"><use href="#ic-calendar"/></svg>매년 11월</span>
-                <span class="nearby-dist">진주종합경기장 · 차량 약 31분(21.8km)</span>
-              </div>
-              <h3 class="nearby-name">진주국제농식품박람회</h3>
-              <p class="nearby-desc">농업 기술과 농식품을 한자리에서 만나는 박람회. 누리엔팜에서 체험한 농장 이야기와 이어 보기 좋아요.</p>
-              <ul class="nearby-facts">
-                <li>2026년(제14회) 11월 4일(수)~8일(일) 5일간 · 진주종합경기장</li>
-                <li>17개국 273개사 530개 부스 · 슬로건 ‘농업과 함께하는 힐링 나들이’</li>
-                <li>2027년 일정은 아직 발표 전 — 매년 11월 초</li>
-                <li>같은 곳에서 진주국화작품전시회(10월 말~11월 초)도 함께 열려요</li>
-              </ul>
-              <div class="nearby-links">
-                <a class="nearby-link nearby-link--primary" href="https://place.map.kakao.com/12503215" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-pin"/></svg>카카오맵 길찾기</a>
-                <a class="nearby-link" href="https://www.jinju.go.kr/agrex/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-external"/></svg>공식 안내</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 12. 진주 정원박람회 (일러스트 카드) -->
-          <article class="nearby-card reveal" data-cat="festival">
-            <div class="nearby-media nearby-media--art nearby-art--garden" role="img" aria-label="정원 아치와 꽃을 그린 정원박람회 일러스트">
-              <svg class="nearby-art-ico" viewBox="0 0 200 200" aria-hidden="true"><use href="#art-garden"/></svg>
-            </div>
-            <div class="nearby-body">
-              <div class="nearby-meta">
-                <span class="nearby-badge"><svg class="ico" aria-hidden="true"><use href="#ic-calendar"/></svg>매년 6월</span>
-                <span class="nearby-dist">월아산 숲속의 진주 · 차량 약 35분(31.6km)</span>
-              </div>
-              <h3 class="nearby-name">진주 정원박람회</h3>
-              <p class="nearby-desc">지방정원으로 등록된 월아산 숲속의 진주에서 열리는 정원 축제. 2027년에는 철도문화공원 일원에서 ‘국제정원예술박람회’가 추진되고 있어요.</p>
-              <ul class="nearby-facts">
-                <li>2026 진주 정원박람회: 6월 18일~21일(4일간) · 방문객 195,720명</li>
-                <li>2025 대한민국 정원산업박람회 in 진주: 6월 13일~22일(10일간) · 412,779명</li>
-                <li>2027년 ‘진주 국제정원예술박람회’ 개최 추진 중(철도문화공원·원도심 · 일정 미확정)</li>
-              </ul>
-              <div class="nearby-links">
-                <a class="nearby-link nearby-link--primary" href="https://place.map.kakao.com/1229499552" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-pin"/></svg>카카오맵 길찾기</a>
-                <a class="nearby-link" href="https://www.jinju.go.kr/forestjinju/garden/intro.do" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-external"/></svg>공식 안내</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 13. 월아산 수국수국 페스티벌 (일러스트 카드) -->
-          <article class="nearby-card reveal" data-cat="festival">
-            <div class="nearby-media nearby-media--art nearby-art--hydrangea" role="img" aria-label="수국 꽃을 그린 수국축제 일러스트">
-              <svg class="nearby-art-ico" viewBox="0 0 200 200" aria-hidden="true"><use href="#art-hydrangea"/></svg>
-            </div>
-            <div class="nearby-body">
-              <div class="nearby-meta">
-                <span class="nearby-badge"><svg class="ico" aria-hidden="true"><use href="#ic-calendar"/></svg>매년 6월</span>
-                <span class="nearby-dist">월아산 숲속의 진주 · 무료</span>
-              </div>
-              <h3 class="nearby-name">월아산 수국수국 페스티벌</h3>
-              <p class="nearby-desc">몽글몽글 수국이 가득한 월아산에서 열리는 여름꽃 축제. 정원박람회와 같은 시기에 열려 함께 둘러보기 좋아요.</p>
-              <ul class="nearby-facts">
-                <li>2026년 6월 18일(목)~28일(일) 11일간 · 월아산 숲속의 진주 · 무료</li>
-                <li>운영: 주중 14:00~19:00 / 주말 10:00~21:00</li>
-                <li>2027년 일정은 아직 발표 전 — 매년 6월 중하순</li>
-              </ul>
-              <div class="nearby-links">
-                <a class="nearby-link nearby-link--primary" href="https://place.map.kakao.com/1229499552" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-pin"/></svg>카카오맵 길찾기</a>
-                <a class="nearby-link" href="https://www.jinju.go.kr/forestjinju/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-external"/></svg>공식 안내</a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <!-- 추천 당일 코스 -->
-      <div class="nearby-course reveal">
-        <p class="course-kicker">추천 당일 코스</p>
-        <p class="course-title">누리엔팜에서 시작해 저녁 야경까지, 욕심내지 않은 하루</p>
-        <ol class="course-steps">
-          <li><span class="course-when">오전</span><div><strong>누리엔팜 힐링정원 체험</strong><span class="course-txt">싱잉볼 명상 · 아로마테라피 · 수확·식체험</span></div></li>
-          <li><span class="course-when">점심 후</span><div><strong>진주청동기문화박물관</strong><span class="course-txt">농장에서 차로 12분 · 대평리 유적과 선사시대 유물</span></div></li>
-          <li><span class="course-when">오후</span><div><strong>진양호공원 노을길 산책</strong><span class="course-txt">농장에서 차로 21분 · 호반 데크로드와 일년계단</span></div></li>
-          <li><span class="course-when">저녁</span><div><strong>촉석루 · 소망진산 야경</strong><span class="course-txt">차로 20~22분 · 진주성 성곽과 남강 야경</span></div></li>
-        </ol>
-      </div>
-
-      <!-- 사진 출처 -->
-      <details class="nearby-credit">
-        <summary>사진 출처 · 라이선스 안내 (모두 상업적 이용이 가능한 자유이용 사진입니다)</summary>
-        <ul>
-          <li><strong>청동기시대 항아리(대평리 유적 출토)</strong> — 국립중앙박물관 소장품 사진 · Good friend100(영어 위키백과) · 퍼블릭 도메인 · <a href="https://commons.wikimedia.org/wiki/File:Korea-Bronze.age-Jinju-Pot-01.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
-          <li><strong>진양호</strong> — 촬영 Kang Byeong kee · CC BY 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Jinu_Jinyang_lake.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
-          <li><strong>진양호동물원 간판</strong> — 촬영 코몽엄빠 · CC BY 2.0 KR · <a href="https://commons.wikimedia.org/wiki/File:%EC%A7%84%EC%96%91%ED%98%B8%EB%8F%99%EB%AC%BC%EC%9B%90_%EA%B0%84%ED%8C%90.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
-          <li><strong>촉석루(진주성)</strong> — 촬영 Bernard Gagnon · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Jinjuseong_Fortress_04.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
-          <li><strong>남강과 진주교</strong> — 촬영 Bernard Gagnon · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Nam_River_in_Jinju_01.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
-          <li><strong>진주 남강 야경</strong> — 촬영 Bernard Gagnon · CC0 · <a href="https://commons.wikimedia.org/wiki/File:View_of_Jinju_02.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
-          <li><strong>월아산</strong> — 경상남도 진주시 · 공공누리 제1유형(KOGL Type 1) · <a href="https://commons.wikimedia.org/wiki/File:Wolasan_Mountain,_Jinju,_Gyeongsangnam-do.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
-          <li><strong>진주익룡발자국전시관</strong> — 촬영 Dittwjfsdgkvkdjg · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:%EC%A7%84%EC%A3%BC%EC%9D%B5%EB%A3%A11.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
-          <li><strong>진주남강유등축제</strong> — 촬영 hyolee2(2015) · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:2015_Jinju_Namgang_Yudeung_Festival_5.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></li>
-          <li>경상남도수목원 · 진주국제농식품박람회 · 진주 정원박람회 · 월아산 수국수국 페스티벌은 자유이용이 확인된 사진을 찾지 못해 직접 그린 일러스트로 대신했습니다.</li>
-        </ul>
-      </details>
     </div>
   </section>
 
@@ -2530,7 +2181,7 @@ body.lightbox-open{overflow:hidden}
             </div>
           </div>
           <div class="album-meta">
-            <span class="album-count">11장</span>
+            <span class="album-count">15장</span>
             <span class="album-note">추가 사진 업데이트 예정</span>
           </div>
         </header>
@@ -2550,23 +2201,51 @@ body.lightbox-open{overflow:hidden}
             </button>
           </li>
           <li>
-            <button type="button" class="gallery-item" data-caption="별관 1 (큰방) · 큰 거실과 벽난로" aria-label="전경 및 시설 사진첩 · 별관 1 큰방 큰 거실과 벽난로 사진 크게 보기">
-              <img src="assets/bigroom_living.jpg" alt="별관 1 (큰방) — 원목 천장과 붉은 벽돌 벽난로가 있는 넓은 거실" width="1600" height="1030" loading="lazy">
+            <button type="button" class="gallery-item" data-caption="별관 1 (큰방) · 큰 거실" aria-label="전경 및 시설 사진첩 · 별관 1 큰방 큰 거실과 벽난로 사진 크게 보기">
+              <img src="assets/bigroom_living.jpg" alt="별관 1 (큰방) — 원목 천장과 붉은 벽돌 벽난로, 큰 창과 좌식 테이블이 있는 넓은 거실" width="855" height="544" loading="lazy">
               <span class="gallery-cap">별관 1 (큰방) · 큰 거실<small>벽난로 · 좌식 테이블</small></span>
               <span class="gallery-zoom" aria-hidden="true"><svg class="ico"><use href="#ic-zoom"/></svg></span>
             </button>
           </li>
           <li>
-            <button type="button" class="gallery-item" data-caption="별관 1 (큰방) · 원목 계단과 복층" aria-label="전경 및 시설 사진첩 · 별관 1 큰방 원목 계단과 복층 사진 크게 보기">
-              <img src="assets/bigroom_loft.jpg" alt="별관 1 (큰방) — 원목 계단과 아치형 창이 있는 복층 휴식 공간" width="1600" height="1030" loading="lazy">
-              <span class="gallery-cap">별관 1 (큰방) · 복층 계단<small>원목 인테리어 · 14인 수용</small></span>
+            <button type="button" class="gallery-item" data-caption="별관 1 (큰방) · 주방과 거실" aria-label="전경 및 시설 사진첩 · 별관 1 큰방 주방과 거실 사진 크게 보기">
+              <img src="assets/bigroom_kitchen.jpg" alt="별관 1 (큰방) — 미니 주방과 미닫이문 너머 거실·벽난로가 보이는 공간" width="1079" height="720" loading="lazy">
+              <span class="gallery-cap">별관 1 (큰방) · 주방과 거실<small>미니 주방 · 미닫이문</small></span>
               <span class="gallery-zoom" aria-hidden="true"><svg class="ico"><use href="#ic-zoom"/></svg></span>
             </button>
           </li>
           <li>
-            <button type="button" class="gallery-item" data-caption="별관 2" aria-label="전경 및 시설 사진첩 · 별관 2 사진 크게 보기">
-              <img src="assets/suragan_room.jpg" alt="별관 2 — 원룸형(자바라 분리 침실) · 3층 침대 2 · 화장실 1 · 단독 테라스 테이블" width="640" height="412" loading="lazy">
-              <span class="gallery-cap">별관 2<small>원룸형 · 3층 침대 2 · 단독 테라스</small></span>
+            <button type="button" class="gallery-item" data-caption="별관 1 (큰방) · 원목 계단과 옥침대" aria-label="전경 및 시설 사진첩 · 별관 1 큰방 원목 계단과 옥침대 사진 크게 보기">
+              <img src="assets/bigroom_stairs.jpg" alt="별관 1 (큰방) — 원목 계단과 옥침대, 샹들리에, 노래방 기기가 있는 공간" width="1079" height="660" loading="lazy">
+              <span class="gallery-cap">별관 1 (큰방) · 원목 계단과 옥침대<small>샹들리에 · 노래방 기기</small></span>
+              <span class="gallery-zoom" aria-hidden="true"><svg class="ico"><use href="#ic-zoom"/></svg></span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="gallery-item" data-caption="별관 1 (큰방) · 복층 공간" aria-label="전경 및 시설 사진첩 · 별관 1 큰방 복층 공간 사진 크게 보기">
+              <img src="assets/bigroom_loft.jpg" alt="별관 1 (큰방) — 원목 난간과 구름 조명이 있는 복층 2층 공간" width="1079" height="720" loading="lazy">
+              <span class="gallery-cap">별관 1 (큰방) · 복층 공간<small>원목 난간 · 구름 조명</small></span>
+              <span class="gallery-zoom" aria-hidden="true"><svg class="ico"><use href="#ic-zoom"/></svg></span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="gallery-item" data-caption="별관 1 (큰방) · 단체 모임" aria-label="전경 및 시설 사진첩 · 별관 1 큰방 단체 모임 사진 크게 보기">
+              <img src="assets/bigroom_group.jpg" alt="별관 1 (큰방) — 창문 너머로 보이는 단체 모임 이용 모습 (참석자 얼굴 블러 처리)" width="955" height="610" loading="lazy">
+              <span class="gallery-cap">별관 1 (큰방) · 단체 모임<small>참석자 얼굴 블러 처리</small></span>
+              <span class="gallery-zoom" aria-hidden="true"><svg class="ico"><use href="#ic-zoom"/></svg></span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="gallery-item" data-caption="별관 2 (작은방) · 실내" aria-label="전경 및 시설 사진첩 · 별관 2 작은방 실내 사진 크게 보기">
+              <img src="assets/smallroom_interior.jpg" alt="별관 2 (작은방) — 원목 천장과 미니 주방, 4인 식탁·러그, 마당으로 통하는 문이 있는 실내" width="1024" height="683" loading="lazy">
+              <span class="gallery-cap">별관 2 (작은방) · 실내<small>미니 주방 · 4인 식탁 · 마당 문</small></span>
+              <span class="gallery-zoom" aria-hidden="true"><svg class="ico"><use href="#ic-zoom"/></svg></span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="gallery-item" data-caption="별관 2 (작은방) · 침대 공간" aria-label="전경 및 시설 사진첩 · 별관 2 작은방 침대 공간 사진 크게 보기">
+              <img src="assets/suragan_room.jpg" alt="별관 2 객실 — 원룸형(자바라 분리 침실) · 3층 침대 2 · 화장실 1 · 단독 테라스 테이블" width="640" height="412" loading="lazy">
+              <span class="gallery-cap">별관 2 (작은방) · 침대 공간<small>3층 침대 2 · 단독 테라스</small></span>
               <span class="gallery-zoom" aria-hidden="true"><svg class="ico"><use href="#ic-zoom"/></svg></span>
             </button>
           </li>
@@ -2913,6 +2592,381 @@ body.lightbox-open{overflow:hidden}
       </div>
     </div>
   </section>
+
+  <!-- ============ Nearby (주변 즐길거리) ============ -->
+  <section class="section nearby" id="nearby" aria-labelledby="nearbyTitle">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-label">주변 즐길거리 · 진주 여행</span>
+        <h2 class="sec-title" id="nearbyTitle">농장에서 차로 10~40분,<br>함께 즐기기 좋은 진주 명소</h2>
+        <p class="sec-sub">진양호 호반 누리엔팜을 중심으로 가까운 박물관·호수·역사 명소와 사계절 축제를 모았습니다. 차량 소요시간·거리는 누리엔팜(대평면 호반로 453-31)을 출발점으로 한 TMAP 길찾기 기준(2027년 1월 1일 조회)이고, 운영 정보는 방문 전 공식 안내에서 한 번 더 확인해 주세요.</p>
+      </div>
+
+      <div class="nearby-tabs" role="group" aria-label="주변 즐길거리 분류">
+        <button type="button" class="nearby-tab" data-nfilter="all" aria-pressed="true">전체 <span class="cnt">13</span></button>
+        <button type="button" class="nearby-tab" data-nfilter="spot" aria-pressed="false">가까운 명소 <span class="cnt">9</span></button>
+        <button type="button" class="nearby-tab" data-nfilter="festival" aria-pressed="false">사계절 축제·박람회 <span class="cnt">4</span></button>
+      </div>
+
+      <!-- 가까운 명소 -->
+      <div class="nearby-group" data-ngroup="spot">
+        <h3 class="nearby-group-title">가까운 명소 <small>상시 방문 · 차량 10~40분</small></h3>
+        <div class="nearby-grid">
+          <!-- 1. 진주청동기문화박물관 -->
+          <article class="nearby-card reveal" data-cat="spot">
+            <div class="nearby-media">
+              <img src="assets/nearby/bronze_museum.jpg" alt="진주 대평리 유적에서 출토된 청동기시대 항아리" width="1000" height="625" loading="lazy">
+            </div>
+            <div class="nearby-body">
+              <div class="nearby-meta">
+                <span class="nearby-badge nearby-badge--time"><svg class="ico" aria-hidden="true"><use href="#ic-car"/></svg>차량 약 12분</span>
+                <span class="nearby-dist">9.0km</span>
+              </div>
+              <h3 class="nearby-name">진주청동기문화박물관</h3>
+              <p class="nearby-desc">누리엔팜과 같은 대평면! 대평리 유적에서 나온 청동기시대 유물을 만나는 시립 박물관이에요. 아이와 함께 선사시대를 둘러보기 좋아요.</p>
+              <ul class="nearby-facts">
+                <li>관람 <strong>10:00~18:00</strong>(입장 마감 17:30) · 월요일·1월 1일·설·추석 휴관</li>
+                <li>어른 2,000원(진주시민 50% 감경) · 매주 수요일 ‘문화가 있는 날’ 무료</li>
+                <li>지금 전시: 기획전 ‘남강, 가라앉은 이야기’(~2027.2.14) · 테마전 ‘진주로 돌아온 대평무덤’</li>
+              </ul>
+              <div class="nearby-links">
+                <a class="nearby-link nearby-link--primary" href="https://place.map.kakao.com/595176290" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-pin"/></svg>카카오맵 길찾기</a>
+                <a class="nearby-link" href="https://www.jinju.go.kr/05851/05867.web" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-external"/></svg>공식 안내</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. 진양호공원 -->
+          <article class="nearby-card reveal" data-cat="spot">
+            <div class="nearby-media">
+              <img src="assets/nearby/jinyangho_park.jpg" alt="진양호 호수와 호반의 섬들, 멀리 산줄기가 보이는 풍경" width="1000" height="625" loading="lazy">
+            </div>
+            <div class="nearby-body">
+              <div class="nearby-meta">
+                <span class="nearby-badge nearby-badge--time"><svg class="ico" aria-hidden="true"><use href="#ic-car"/></svg>차량 약 21분</span>
+                <span class="nearby-dist">10.6km</span>
+              </div>
+              <h3 class="nearby-name">진양호공원</h3>
+              <p class="nearby-desc">호수를 따라 이어지는 노을길과 무장애 데크 산책로가 있는 진주의 대표 호반 공원. 해질녘 수면 위로 번지는 노을이 특히 아름다워요.</p>
+              <ul class="nearby-facts">
+                <li>진양호 노을길 약 6km(왕복 100분) · 노을 전망 데크로드 2.2km</li>
+                <li>진양호전망대는 리모델링 공사로 <strong>2027년 5월 말까지</strong> 출입 제한</li>
+                <li>함께: 진양호동물원 · 꿈키움동산(10:00~17:00, 화요일 휴무) · 진양호 우드랜드</li>
+              </ul>
+              <div class="nearby-links">
+                <a class="nearby-link nearby-link--primary" href="https://place.map.kakao.com/10774424" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-pin"/></svg>카카오맵 길찾기</a>
+                <a class="nearby-link" href="https://www.jinju.go.kr/park/main.web" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-external"/></svg>공식 안내</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. 진양호동물원 -->
+          <article class="nearby-card reveal" data-cat="spot">
+            <div class="nearby-media">
+              <img src="assets/nearby/jinyangho_zoo.jpg" alt="파란 하늘 아래 호랑이 조형물이 올라가 있는 진양호동물원 나무 간판" width="1000" height="625" loading="lazy">
+            </div>
+            <div class="nearby-body">
+              <div class="nearby-meta">
+                <span class="nearby-badge nearby-badge--time"><svg class="ico" aria-hidden="true"><use href="#ic-car"/></svg>차량 약 22분</span>
+                <span class="nearby-dist">11.5km</span>
+              </div>
+              <h3 class="nearby-name">진양호동물원</h3>
+              <p class="nearby-desc">경남 최초의 동물원. 호랑이·곰·독수리 등 45종 290여 마리가 살고 있어요. 어른 1,000원으로 부담 없이 아이와 한 바퀴 돌기 좋아요.</p>
+              <ul class="nearby-facts">
+                <li>동절기(11~2월) <strong>09:00~17:00</strong>(입장 마감 16:00) · 하절기 09:00~18:00</li>
+                <li>매주 화요일 휴무(화요일이 공휴일이면 다음 날) · 어른 1,000원 · 청소년 800원 · 어린이 500원</li>
+                <li>2027년 하반기 새 생태동물원 착공 예정 — 현재 자리에서 그대로 운영</li>
+              </ul>
+              <div class="nearby-links">
+                <a class="nearby-link nearby-link--primary" href="https://place.map.kakao.com/8093535" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-pin"/></svg>카카오맵 길찾기</a>
+                <a class="nearby-link" href="https://www.jinju.go.kr/park/00290/00320.web" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-external"/></svg>공식 안내</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. 촉석루 · 진주성 -->
+          <article class="nearby-card reveal" data-cat="spot">
+            <div class="nearby-media">
+              <img src="assets/nearby/chokseongnu.jpg" alt="푸른 하늘 아래 남강 절벽 위 성곽에 세워진 촉석루" width="1000" height="625" loading="lazy">
+            </div>
+            <div class="nearby-body">
+              <div class="nearby-meta">
+                <span class="nearby-badge nearby-badge--time"><svg class="ico" aria-hidden="true"><use href="#ic-car"/></svg>차량 약 22분</span>
+                <span class="nearby-dist">14.6km</span>
+              </div>
+              <h3 class="nearby-name">촉석루 · 진주성</h3>
+              <p class="nearby-desc">남강 절벽 위에 선 진주의 상징 촉석루. 성곽을 따라 걷다 보면 남강과 진주 시내가 한눈에 들어와요.</p>
+              <ul class="nearby-facts">
+                <li>진주성 동절기 개방 05:00~22:00 · 유료 관람 09:00~18:00</li>
+                <li>명승 지정 기념으로 <strong>2027년 2월 9일까지 진주성 무료 개방</strong>(평소 어른 2,000원)</li>
+                <li>함께: 국립진주박물관(진주성 안 · 09:00~18:00 · 월요일 휴관) — 현재 전시는 2028년 말까지 계속</li>
+              </ul>
+              <div class="nearby-links">
+                <a class="nearby-link nearby-link--primary" href="https://place.map.kakao.com/11243775" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-pin"/></svg>카카오맵 길찾기</a>
+                <a class="nearby-link" href="https://www.jinju.go.kr/02232/02818/02238.web" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-external"/></svg>공식 안내</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. 김시민호 -->
+          <article class="nearby-card reveal" data-cat="spot">
+            <div class="nearby-media">
+              <img src="assets/nearby/kimsiminho.jpg" alt="진주 남강과 진주교, 강변 산책로가 펼쳐진 풍경" width="1000" height="625" loading="lazy">
+            </div>
+            <div class="nearby-body">
+              <div class="nearby-meta">
+                <span class="nearby-badge nearby-badge--time"><svg class="ico" aria-hidden="true"><use href="#ic-car"/></svg>차량 약 19분</span>
+                <span class="nearby-dist">13.1km</span>
+              </div>
+              <h3 class="nearby-name">김시민호 (남강 유람선)</h3>
+              <p class="nearby-desc">물빛나루쉼터에서 출발해 촉석루·진주성 앞을 지나 진주교를 돌아오는 남강 유람선. 약 30분 코스로 남강과 진주성을 가까이서 볼 수 있어요.</p>
+              <ul class="nearby-facts">
+                <li>탑승: 물빛나루쉼터(망경로 195) · 055-761-3691</li>
+                <li>대인 8,000원 · 소인(만 12세 이하) 4,000원 · 만 3세 미만 무료</li>
+                <li>매주 월요일 휴항 · <strong>동절기(12~2월) 미운항, 2027년 3월 운항 재개</strong></li>
+                <li>진주시 유람선 홈페이지에서 미리 예약(이틀 뒤~14일) · 출항 20분 전 도착</li>
+              </ul>
+              <div class="nearby-links">
+                <a class="nearby-link nearby-link--primary" href="https://place.map.kakao.com/642961511" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-pin"/></svg>카카오맵 길찾기</a>
+                <a class="nearby-link" href="https://www.jinju.go.kr/cruiseship/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-external"/></svg>공식 안내 · 예약</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. 소망진산 유등공원 · 물빛나루쉼터 -->
+          <article class="nearby-card reveal" data-cat="spot">
+            <div class="nearby-media">
+              <img src="assets/nearby/somang_park.jpg" alt="밤에 불이 켜진 진주 남강과 진주교 일대 야경" width="1000" height="625" loading="lazy">
+            </div>
+            <div class="nearby-body">
+              <div class="nearby-meta">
+                <span class="nearby-badge nearby-badge--time"><svg class="ico" aria-hidden="true"><use href="#ic-car"/></svg>차량 약 20분</span>
+                <span class="nearby-dist">13.9km</span>
+              </div>
+              <h3 class="nearby-name">소망진산 유등공원 · 물빛나루쉼터</h3>
+              <p class="nearby-desc">진주성 야경을 한눈에 담는 야경 명소. 해질녘 유등에 불이 켜지면 전망 쉼터와 소망데크에서 남강 너머 진주성 야경을 즐겨보세요.</p>
+              <ul class="nearby-facts">
+                <li>야외 공원 24시간 개방 · 해질녘 야간 점등</li>
+                <li>진주남강유등전시관 10:00~18:00(동절기) · 월요일 휴관 · 어른 2,000원</li>
+                <li>무장애 산책로 — 유모차·휠체어로 오르기 편해요</li>
+                <li>유람선 김시민호 승선장 물빛나루쉼터가 바로 아래</li>
+              </ul>
+              <div class="nearby-links">
+                <a class="nearby-link nearby-link--primary" href="https://place.map.kakao.com/27348840" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-pin"/></svg>카카오맵 길찾기</a>
+                <a class="nearby-link" href="https://www.jinju.go.kr/yudeung/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-external"/></svg>유등전시관 안내</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7. 월아산 숲속의 진주 -->
+          <article class="nearby-card reveal" data-cat="spot">
+            <div class="nearby-media">
+              <img src="assets/nearby/wolasan.jpg" alt="가을 단풍으로 물든 월아산과 숲속의 진주 정원 전경" width="1000" height="625" loading="lazy">
+            </div>
+            <div class="nearby-body">
+              <div class="nearby-meta">
+                <span class="nearby-badge nearby-badge--time"><svg class="ico" aria-hidden="true"><use href="#ic-car"/></svg>차량 약 35분</span>
+                <span class="nearby-dist">31.6km</span>
+              </div>
+              <h3 class="nearby-name">월아산 숲속의 진주</h3>
+              <p class="nearby-desc">달빛정원·작가정원·수국동산이 어우러진 산림정원. 2026년 4월 경상남도 지방정원으로 등록된, 저녁 늦게까지 열려 있는 힐링 숲이에요.</p>
+              <ul class="nearby-facts">
+                <li>입장 무료 · 동절기 09:00~22:00 / 하절기 09:00~23:00</li>
+                <li>우드랜드·산림레포츠 등 일부 시설은 매주 화요일 휴무(시설별 운영시간 확인)</li>
+                <li>주차 가능 · 문의 055-746-3670</li>
+              </ul>
+              <div class="nearby-links">
+                <a class="nearby-link nearby-link--primary" href="https://place.map.kakao.com/1229499552" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-pin"/></svg>카카오맵 길찾기</a>
+                <a class="nearby-link" href="https://www.jinju.go.kr/forestjinju/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-external"/></svg>공식 안내</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 8. 진주익룡발자국전시관 -->
+          <article class="nearby-card reveal" data-cat="spot">
+            <div class="nearby-media">
+              <img src="assets/nearby/pterosaur.jpg" alt="진주익룡발자국전시관 외관과 건물 벽면의 익룡 조형물" width="1000" height="625" loading="lazy">
+            </div>
+            <div class="nearby-body">
+              <div class="nearby-meta">
+                <span class="nearby-badge nearby-badge--time"><svg class="ico" aria-hidden="true"><use href="#ic-car"/></svg>차량 약 27분</span>
+                <span class="nearby-dist">20.0km</span>
+              </div>
+              <h3 class="nearby-name">진주익룡발자국전시관</h3>
+              <p class="nearby-desc">진주에서 발견된 익룡 발자국 화석을 직접 보는 전시관. 공룡을 좋아하는 아이와 함께 들르기 좋아요.</p>
+              <ul class="nearby-facts">
+                <li>연중 <strong>10:00~18:00</strong>(입장 마감 17:30) · 월요일·1월 1일·설·추석 휴관</li>
+                <li>어른 2,000원 · 청소년·군인 1,000원 · 어린이 500원(진주시민 50%)</li>
+                <li>20~40인 단체는 이틀 전까지 홈페이지 예약</li>
+              </ul>
+              <div class="nearby-links">
+                <a class="nearby-link nearby-link--primary" href="https://place.map.kakao.com/1295588018" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-pin"/></svg>카카오맵 길찾기</a>
+                <a class="nearby-link" href="https://www.jinju.go.kr/ptero/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-external"/></svg>공식 안내</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 9. 경상남도수목원 (무료 사진 없음 — 일러스트 카드) -->
+          <article class="nearby-card reveal" data-cat="spot">
+            <div class="nearby-media nearby-media--art nearby-art--tree" role="img" aria-label="경상남도수목원의 숲을 표현한 나무 일러스트">
+              <svg class="nearby-art-ico" viewBox="0 0 200 200" aria-hidden="true"><use href="#art-tree"/></svg>
+            </div>
+            <div class="nearby-body">
+              <div class="nearby-meta">
+                <span class="nearby-badge nearby-badge--time"><svg class="ico" aria-hidden="true"><use href="#ic-car"/></svg>차량 약 40분</span>
+                <span class="nearby-dist">39.1km</span>
+              </div>
+              <h3 class="nearby-name">경상남도수목원</h3>
+              <p class="nearby-desc">계절마다 다른 식물과 숲길을 걷는 경남의 대표 수목원. 울창한 숲 그늘이 있어 봄·여름 나들이 코스로 좋아요.</p>
+              <ul class="nearby-facts">
+                <li>동절기(11~2월) 09:00~17:00(입장 마감 16:00) · 하절기 09:00~18:00</li>
+                <li>매주 월요일·1월 1일·설·추석 휴원</li>
+                <li>어른 1,500원 · 청소년·군인 1,000원 · 어린이 500원 · 주차 372대</li>
+              </ul>
+              <div class="nearby-links">
+                <a class="nearby-link nearby-link--primary" href="https://place.map.kakao.com/8181046" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-pin"/></svg>카카오맵 길찾기</a>
+                <a class="nearby-link" href="https://www.gyeongnam.go.kr/tree/index.gyeong" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-external"/></svg>공식 안내</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 사계절 축제 · 박람회 -->
+      <div class="nearby-group" data-ngroup="festival">
+        <h3 class="nearby-group-title">사계절 축제 · 박람회 <small>계절마다 다른 진주</small></h3>
+        <div class="nearby-grid">
+          <!-- 10. 진주남강유등축제 -->
+          <article class="nearby-card reveal" data-cat="festival">
+            <div class="nearby-media">
+              <img src="assets/nearby/yudeung.jpg" alt="유등축제 기간 밤하늘 아래 불빛으로 장식된 진주성 성문" width="1000" height="625" loading="lazy">
+            </div>
+            <div class="nearby-body">
+              <div class="nearby-meta">
+                <span class="nearby-badge"><svg class="ico" aria-hidden="true"><use href="#ic-calendar"/></svg>매년 10월</span>
+                <span class="nearby-dist">진주성 · 진주남강 일원</span>
+              </div>
+              <h3 class="nearby-name">진주남강유등축제</h3>
+              <p class="nearby-desc">진주성과 남강 일원을 수놓는 빛의 축제. 2026년에는 10월 3일~18일 16일간 열렸어요.</p>
+              <ul class="nearby-facts">
+                <li>2026년 10월 3일(토)~18일(일) · 진주성·진주남강 일원 · 무료</li>
+                <li>2027년 일정은 아직 발표 전 — 매년 10월 초 개최</li>
+                <li>같은 기간 개천예술제·코리아드라마페스티벌도 함께 열려요</li>
+                <li>축제 기간 김시민호는 밤 10시대까지 운항 연장</li>
+              </ul>
+              <div class="nearby-links">
+                <a class="nearby-link nearby-link--primary" href="https://place.map.kakao.com/8601704" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-pin"/></svg>카카오맵 길찾기</a>
+                <a class="nearby-link" href="https://yudeung.com/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-external"/></svg>공식 안내</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 11. 진주국제농식품박람회 -->
+          <article class="nearby-card reveal" data-cat="festival">
+            <div class="nearby-media">
+              <img src="assets/nearby/agri_expo.jpg" alt="진주국제농식품박람회 행사장의 산림청·국립산림과학원 전시 부스 — 원목 아치와 ‘숲과 과학이 만든 친밀한 삶’ 전시 패널" width="1000" height="625" loading="lazy">
+            </div>
+            <div class="nearby-body">
+              <div class="nearby-meta">
+                <span class="nearby-badge"><svg class="ico" aria-hidden="true"><use href="#ic-calendar"/></svg>매년 11월</span>
+                <span class="nearby-dist">진주종합경기장 · 차량 약 31분(21.8km)</span>
+              </div>
+              <h3 class="nearby-name">진주국제농식품박람회</h3>
+              <p class="nearby-desc">농업 기술과 농식품을 한자리에서 만나는 박람회. 누리엔팜에서 체험한 농장 이야기와 이어 보기 좋아요.</p>
+              <ul class="nearby-facts">
+                <li>2026년(제14회) 11월 4일(수)~8일(일) 5일간 · 진주종합경기장</li>
+                <li>17개국 273개사 530개 부스 · 슬로건 ‘농업과 함께하는 힐링 나들이’</li>
+                <li>2027년 일정은 아직 발표 전 — 매년 11월 초</li>
+                <li>같은 곳에서 진주국화작품전시회(10월 말~11월 초)도 함께 열려요</li>
+              </ul>
+              <div class="nearby-links">
+                <a class="nearby-link nearby-link--primary" href="https://place.map.kakao.com/12503215" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-pin"/></svg>카카오맵 길찾기</a>
+                <a class="nearby-link" href="https://www.jinju.go.kr/agrex/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-external"/></svg>공식 안내</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 12. 진주 정원박람회 (일러스트 카드) -->
+          <article class="nearby-card reveal" data-cat="festival">
+            <div class="nearby-media nearby-media--art nearby-art--garden" role="img" aria-label="정원 아치와 꽃을 그린 정원박람회 일러스트">
+              <svg class="nearby-art-ico" viewBox="0 0 200 200" aria-hidden="true"><use href="#art-garden"/></svg>
+            </div>
+            <div class="nearby-body">
+              <div class="nearby-meta">
+                <span class="nearby-badge"><svg class="ico" aria-hidden="true"><use href="#ic-calendar"/></svg>매년 6월</span>
+                <span class="nearby-dist">월아산 숲속의 진주 · 차량 약 35분(31.6km)</span>
+              </div>
+              <h3 class="nearby-name">진주 정원박람회</h3>
+              <p class="nearby-desc">지방정원으로 등록된 월아산 숲속의 진주에서 열리는 정원 축제. 2027년에는 철도문화공원 일원에서 ‘국제정원예술박람회’가 추진되고 있어요.</p>
+              <ul class="nearby-facts">
+                <li>2026 진주 정원박람회: 6월 18일~21일(4일간) · 방문객 195,720명</li>
+                <li>2025 대한민국 정원산업박람회 in 진주: 6월 13일~22일(10일간) · 412,779명</li>
+                <li>2027년 ‘진주 국제정원예술박람회’ 개최 추진 중(철도문화공원·원도심 · 일정 미확정)</li>
+              </ul>
+              <div class="nearby-links">
+                <a class="nearby-link nearby-link--primary" href="https://place.map.kakao.com/1229499552" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-pin"/></svg>카카오맵 길찾기</a>
+                <a class="nearby-link" href="https://www.jinju.go.kr/forestjinju/garden/intro.do" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-external"/></svg>공식 안내</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 13. 월아산 수국수국 페스티벌 (일러스트 카드) -->
+          <article class="nearby-card reveal" data-cat="festival">
+            <div class="nearby-media nearby-media--art nearby-art--hydrangea" role="img" aria-label="수국 꽃을 그린 수국축제 일러스트">
+              <svg class="nearby-art-ico" viewBox="0 0 200 200" aria-hidden="true"><use href="#art-hydrangea"/></svg>
+            </div>
+            <div class="nearby-body">
+              <div class="nearby-meta">
+                <span class="nearby-badge"><svg class="ico" aria-hidden="true"><use href="#ic-calendar"/></svg>매년 6월</span>
+                <span class="nearby-dist">월아산 숲속의 진주 · 무료</span>
+              </div>
+              <h3 class="nearby-name">월아산 수국수국 페스티벌</h3>
+              <p class="nearby-desc">몽글몽글 수국이 가득한 월아산에서 열리는 여름꽃 축제. 정원박람회와 같은 시기에 열려 함께 둘러보기 좋아요.</p>
+              <ul class="nearby-facts">
+                <li>2026년 6월 18일(목)~28일(일) 11일간 · 월아산 숲속의 진주 · 무료</li>
+                <li>운영: 주중 14:00~19:00 / 주말 10:00~21:00</li>
+                <li>2027년 일정은 아직 발표 전 — 매년 6월 중하순</li>
+              </ul>
+              <div class="nearby-links">
+                <a class="nearby-link nearby-link--primary" href="https://place.map.kakao.com/1229499552" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-pin"/></svg>카카오맵 길찾기</a>
+                <a class="nearby-link" href="https://www.jinju.go.kr/forestjinju/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-external"/></svg>공식 안내</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 추천 당일 코스 -->
+      <div class="nearby-course reveal">
+        <p class="course-kicker">추천 당일 코스</p>
+        <p class="course-title">누리엔팜에서 시작해 저녁 야경까지, 욕심내지 않은 하루</p>
+        <ol class="course-steps">
+          <li><span class="course-when">오전</span><div><strong>누리엔팜 힐링정원 체험</strong><span class="course-txt">싱잉볼 명상 · 아로마테라피 · 수확·식체험</span></div></li>
+          <li><span class="course-when">점심 후</span><div><strong>진주청동기문화박물관</strong><span class="course-txt">농장에서 차로 12분 · 대평리 유적과 선사시대 유물</span></div></li>
+          <li><span class="course-when">오후</span><div><strong>진양호공원 노을길 산책</strong><span class="course-txt">농장에서 차로 21분 · 호반 데크로드와 일년계단</span></div></li>
+          <li><span class="course-when">저녁</span><div><strong>촉석루 · 소망진산 야경</strong><span class="course-txt">차로 20~22분 · 진주성 성곽과 남강 야경</span></div></li>
+        </ol>
+      </div>
+
+      <!-- 사진 출처 -->
+      <details class="nearby-credit">
+        <summary>사진 출처 · 라이선스 안내 (모두 상업적 이용이 가능한 자유이용 사진입니다)</summary>
+        <ul>
+          <li><strong>청동기시대 항아리(대평리 유적 출토)</strong> — 국립중앙박물관 소장품 사진 · Good friend100(영어 위키백과) · 퍼블릭 도메인 · <a href="https://commons.wikimedia.org/wiki/File:Korea-Bronze.age-Jinju-Pot-01.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+          <li><strong>진양호</strong> — 촬영 Kang Byeong kee · CC BY 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Jinu_Jinyang_lake.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+          <li><strong>진양호동물원 간판</strong> — 촬영 코몽엄빠 · CC BY 2.0 KR · <a href="https://commons.wikimedia.org/wiki/File:%EC%A7%84%EC%96%91%ED%98%B8%EB%8F%99%EB%AC%BC%EC%9B%90_%EA%B0%84%ED%8C%90.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+          <li><strong>촉석루(진주성)</strong> — 촬영 Bernard Gagnon · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Jinjuseong_Fortress_04.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+          <li><strong>남강과 진주교</strong> — 촬영 Bernard Gagnon · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Nam_River_in_Jinju_01.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+          <li><strong>진주 남강 야경</strong> — 촬영 Bernard Gagnon · CC0 · <a href="https://commons.wikimedia.org/wiki/File:View_of_Jinju_02.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+          <li><strong>월아산</strong> — 경상남도 진주시 · 공공누리 제1유형(KOGL Type 1) · <a href="https://commons.wikimedia.org/wiki/File:Wolasan_Mountain,_Jinju,_Gyeongsangnam-do.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+          <li><strong>진주익룡발자국전시관</strong> — 촬영 Dittwjfsdgkvkdjg · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:%EC%A7%84%EC%A3%BC%EC%9D%B5%EB%A3%A11.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+          <li><strong>진주남강유등축제</strong> — 촬영 hyolee2(2015) · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:2015_Jinju_Namgang_Yudeung_Festival_5.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+          <li><strong>진주국제농식품박람회 부스</strong> — 산림청·국립산림과학원 보도자료(2025.11.5.) · 공공누리 제1유형(출처표시) · <a href="https://k-onegov.kr/doc/740d693f-7af9-4f87-9694-e82829f3eb77" target="_blank" rel="noopener">원문 보기</a> · <a href="https://www.forest.go.kr/kfsweb/cop/bbs/selectBoardArticle.do?nttId=3212846&amp;bbsId=BBSMSTR_1036&amp;mn=NKFS_04_02_01" target="_blank" rel="noopener">산림청 보도자료(내려받기)</a></li>
+          <li>경상남도수목원 · 진주 정원박람회 · 월아산 수국수국 페스티벌은 자유이용이 확인된 사진을 찾지 못해 직접 그린 일러스트로 대신했습니다.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
 </main>
 
 <!-- ============ Footer ============ -->
@@ -2932,8 +2986,8 @@ body.lightbox-open{overflow:hidden}
       <a href="#story">농장 이야기</a>
       <a href="#programs">체험 프로그램</a>
       <a href="#stay">팜스테이 · 별관 1·2 · 본관 10객실</a>
-      <a href="#nearby">주변 즐길거리 · 진주 명소</a>
       <a href="#gallery">사진첩</a>
+      <a href="#nearby">주변 즐길거리 · 진주 명소</a>
     </nav>
 
     <nav class="footer-col" aria-label="안내">
@@ -3181,11 +3235,29 @@ body.lightbox-open{overflow:hidden}
       cur.index = (cur.index + dir + a.items.length) % a.items.length;
       renderLightbox();
     }
-    /* ---------- Room 2-photo switcher ---------- */
-    $$('[data-room-gallery]').forEach(function(wrap){
+    /* ---------- Room photo switcher + lightbox (객실 사진: 썸네일 전환 · 메인 사진 클릭 시 크게 보기) ---------- */
+    $$('[data-room-gallery]').forEach(function(wrap, gi){
       var main = wrap.querySelector(':scope > img');
       var thumbs = $$('.room-thumb', wrap);
       if (!main || !thumbs.length) return;
+      var roomKey = 'room-' + gi;
+      var roomName = wrap.getAttribute('data-room-name') || '객실 사진';
+      albums[roomKey] = {
+        name: roomName,
+        items: thumbs.map(function(b){
+          var cap = b.querySelector('span');
+          return {
+            src: b.getAttribute('data-src') || '',
+            alt: b.getAttribute('data-alt') || '',
+            caption: cap ? cap.textContent.trim() : ''
+          };
+        })
+      };
+      function currentIndex(){
+        var idx = 0;
+        thumbs.forEach(function(b, i){ if (b.classList.contains('is-active')) idx = i; });
+        return idx;
+      }
       thumbs.forEach(function(btn){
         btn.addEventListener('click', function(){
           var src = btn.getAttribute('data-src');
@@ -3198,6 +3270,13 @@ body.lightbox-open{overflow:hidden}
             b.setAttribute('aria-pressed', on ? 'true' : 'false');
           });
         });
+      });
+      main.addEventListener('click', function(){ open(roomKey, currentIndex(), main); });
+      main.addEventListener('keydown', function(e){
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar'){
+          e.preventDefault();
+          open(roomKey, currentIndex(), main);
+        }
       });
     });
 
