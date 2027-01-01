@@ -941,6 +941,8 @@ input[type="range"]#estRange:focus-visible{outline:2px solid var(--on-dark-blue)
 .room-thumbs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px 0;background:var(--paper)}
 .room-thumbs--5{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(min-width:560px){.room-thumbs--5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.room-thumbs--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:559px){.room-thumbs--3 .room-thumb{flex-direction:column;align-items:stretch;gap:4px;padding:4px;text-align:center}.room-thumbs--3 .room-thumb img{width:100%;height:auto;aspect-ratio:46/30}.room-thumbs--3 .room-thumb span{font-size:.7rem;line-height:1.3}}
 .room-thumb{display:flex;align-items:center;gap:8px;padding:5px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper-2);color:var(--ink-soft);font:inherit;font-size:.78rem;font-weight:600;cursor:pointer;text-align:left;transition:border-color .18s ease,background-color .18s ease,color .18s ease;-webkit-tap-highlight-color:transparent}
 .room-thumb:hover{border-color:var(--forest)}
 .room-thumb.is-active{border-color:var(--forest);background:#EDF3EE;color:var(--forest)}
@@ -1933,15 +1935,19 @@ body.lightbox-open{overflow:hidden}
         <!-- 별관 2 (작은방) -->
         <article class="room-card reveal">
           <div class="room-media" data-room-gallery data-room-name="별관 2 (작은방)">
-            <img id="smallroomMainImg" src="assets/smallroom_interior.jpg" alt="별관 2 (작은방) — 원목 천장과 미니 주방, 4인 식탁·러그, 마당으로 통하는 문이 있는 실내" width="1024" height="683" loading="lazy" tabindex="0" role="button" aria-label="별관 2 (작은방) 사진 크게 보기">
-            <div class="room-thumbs" role="group" aria-label="별관 2 (작은방) 사진 선택">
-              <button type="button" class="room-thumb is-active" data-src="assets/smallroom_interior.jpg" data-alt="별관 2 (작은방) — 원목 천장과 미니 주방, 4인 식탁·러그, 마당으로 통하는 문이 있는 실내" aria-pressed="true">
-                <img src="assets/smallroom_interior.jpg" alt="별관 2 (작은방) 실내·주방·식탁 미리보기" width="46" height="30" loading="lazy">
+            <img id="smallroomMainImg" src="assets/smallroom_interior.jpg?v=20270101c" alt="별관 2 (작은방) — 원목 천장과 미니 주방, 4인 식탁·러그, 마당으로 통하는 문이 있는 실내" width="1024" height="683" loading="lazy" tabindex="0" role="button" aria-label="별관 2 (작은방) 사진 크게 보기">
+            <div class="room-thumbs room-thumbs--3" role="group" aria-label="별관 2 (작은방) 사진 선택">
+              <button type="button" class="room-thumb is-active" data-src="assets/smallroom_interior.jpg?v=20270101c" data-alt="별관 2 (작은방) — 원목 천장과 미니 주방, 4인 식탁·러그, 마당으로 통하는 문이 있는 실내" aria-pressed="true">
+                <img src="assets/smallroom_interior.jpg?v=20270101c" alt="별관 2 (작은방) 실내·주방·식탁 미리보기" width="46" height="30" loading="lazy">
                 <span>실내 · 주방</span>
               </button>
               <button type="button" class="room-thumb" data-src="assets/suragan_room.jpg" data-alt="별관 2 객실 — 원룸형(자바라 분리 침실) · 3층 침대 2 · 화장실 1 · 단독 테라스 테이블" aria-pressed="false">
                 <img src="assets/suragan_room.jpg" alt="별관 2 (작은방) 침대 공간 미리보기" width="46" height="30" loading="lazy">
                 <span>침대 공간</span>
+              </button>
+              <button type="button" class="room-thumb" data-src="assets/smallroom_bunk_wide.jpg" data-alt="별관 2 (작은방) — 자바라 칸막이와 2층 침대 2개, 스탠딩 에어컨이 있는 넓은 객실 공간" aria-pressed="false">
+                <img src="assets/smallroom_bunk_wide.jpg" alt="별관 2 (작은방) 자바라·객실 미리보기" width="46" height="30" loading="lazy">
+                <span>자바라 · 객실</span>
               </button>
             </div>
           </div>
@@ -2181,7 +2187,7 @@ body.lightbox-open{overflow:hidden}
             </div>
           </div>
           <div class="album-meta">
-            <span class="album-count">15장</span>
+            <span class="album-count">16장</span>
             <span class="album-note">추가 사진 업데이트 예정</span>
           </div>
         </header>
@@ -2237,7 +2243,7 @@ body.lightbox-open{overflow:hidden}
           </li>
           <li>
             <button type="button" class="gallery-item" data-caption="별관 2 (작은방) · 실내" aria-label="전경 및 시설 사진첩 · 별관 2 작은방 실내 사진 크게 보기">
-              <img src="assets/smallroom_interior.jpg" alt="별관 2 (작은방) — 원목 천장과 미니 주방, 4인 식탁·러그, 마당으로 통하는 문이 있는 실내" width="1024" height="683" loading="lazy">
+              <img src="assets/smallroom_interior.jpg?v=20270101c" alt="별관 2 (작은방) — 원목 천장과 미니 주방, 4인 식탁·러그, 마당으로 통하는 문이 있는 실내" width="1024" height="683" loading="lazy">
               <span class="gallery-cap">별관 2 (작은방) · 실내<small>미니 주방 · 4인 식탁 · 마당 문</small></span>
               <span class="gallery-zoom" aria-hidden="true"><svg class="ico"><use href="#ic-zoom"/></svg></span>
             </button>
@@ -2246,6 +2252,13 @@ body.lightbox-open{overflow:hidden}
             <button type="button" class="gallery-item" data-caption="별관 2 (작은방) · 침대 공간" aria-label="전경 및 시설 사진첩 · 별관 2 작은방 침대 공간 사진 크게 보기">
               <img src="assets/suragan_room.jpg" alt="별관 2 객실 — 원룸형(자바라 분리 침실) · 3층 침대 2 · 화장실 1 · 단독 테라스 테이블" width="640" height="412" loading="lazy">
               <span class="gallery-cap">별관 2 (작은방) · 침대 공간<small>3층 침대 2 · 단독 테라스</small></span>
+              <span class="gallery-zoom" aria-hidden="true"><svg class="ico"><use href="#ic-zoom"/></svg></span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="gallery-item" data-caption="별관 2 (작은방) · 자바라와 객실" aria-label="전경 및 시설 사진첩 · 별관 2 작은방 자바라와 객실 사진 크게 보기">
+              <img src="assets/smallroom_bunk_wide.jpg" alt="별관 2 (작은방) — 자바라 칸막이와 2층 침대 2개, 스탠딩 에어컨이 있는 넓은 객실 공간" width="1080" height="608" loading="lazy">
+              <span class="gallery-cap">별관 2 (작은방) · 자바라와 객실<small>2층 침대 · 접이식 칸막이</small></span>
               <span class="gallery-zoom" aria-hidden="true"><svg class="ico"><use href="#ic-zoom"/></svg></span>
             </button>
           </li>
